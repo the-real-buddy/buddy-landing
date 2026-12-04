@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="buddy has its own inbox and its own desk. email it, slack it, or sit next to it and show it. nothing goes out until the person who asked says yes.">
+<meta property="og:title" content="buddy: the best work isn't done alone">
+<meta property="og:description" content="buddy has its own inbox and its own desk. email it, slack it, or sit next to it and show it. nothing goes out until the person who asked says yes.">
+<meta property="og:image" content="https://trybuddynow.com/buddy-icon.png">
+<meta property="og:url" content="https://trybuddynow.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/buddy-icon.png">
+<script>
+  window.__resources = {
+    "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "/assets/react.production.min.js",
+    "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "/assets/react-dom.production.min.js"
+  };
+</script>
+<script src="/assets/dc-runtime.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/analytics.js"></script>
+<title>buddy</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/15e07412.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/016f9574.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/ed698adc.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/9a39465e.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/85690520.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/1aaaee01.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/03ac6e94.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/68a694f2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/35026fcd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/d2d12a8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/612a5a9d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/a7e3cc05.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/03ac6e94.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/68a694f2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/35026fcd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/d2d12a8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/612a5a9d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/a7e3cc05.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/03ac6e94.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/68a694f2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/35026fcd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/d2d12a8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/612a5a9d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/a7e3cc05.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/03ac6e94.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/68a694f2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/35026fcd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/d2d12a8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/612a5a9d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/a7e3cc05.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/03ac6e94.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/68a694f2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/35026fcd.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/d2d12a8f.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/612a5a9d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/a7e3cc05.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+  html, body { margin: 0; background: #f7f6f1; color: #1c1b18; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  a { color: oklch(0.55 0.075 150); text-decoration: none; }
+  a:hover { color: #1c1b18; }
+  ::selection { background: oklch(0.55 0.075 150 / 0.12); }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes lpPing { 0% { box-shadow: 0 0 0 0 oklch(0.55 0.075 150 / 0.5); } 70% { box-shadow: 0 0 0 7px oklch(0.55 0.075 150 / 0); } 100% { box-shadow: 0 0 0 0 oklch(0.55 0.075 150 / 0); } }
+  @keyframes fsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 520px) { .fs-rp { display: none !important; } }
+
+  @media (max-width: 860px) {
+    .sx-pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .sx-cols { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+    .sx-side { position: static !important; margin-top: 26px !important; flex-direction: row !important; flex-wrap: wrap; gap: 6px 20px !important; }
+    .sx-side > span:first-child { width: 100%; }
+  }
+  @keyframes rtIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes rtBar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  @media print { [data-rise] { opacity: 1 !important; transform: none !important; } }
+  @container sxc (max-width: 860px) {
+    .rt-win { grid-template-columns: minmax(0, 1fr) !important; }
+    .rt-notes { min-height: 0 !important; }
+    .rt-row { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
+    .rt-row > * { order: 0 !important; }
+    .rt-faces { display: none !important; }
+    .rt-line { grid-template-columns: minmax(0, 1fr) !important; gap: 2px !important; }
+  }
+  @keyframes pgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pgDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @media print { [data-rise] { opacity: 1 !important; transform: none !important; } }
+  @container sxc (max-width: 860px) {
+    .pg-win { grid-template-columns: minmax(0, 1fr) !important; }
+    .pg-rail, .pg-side { display: none !important; }
+    .pg-bento { grid-template-columns: minmax(0, 1fr) !important; }
+    .pg-bento > * { grid-column: auto !important; }
+    .pg-split { grid-template-columns: minmax(0, 1fr) !important; }
+    .pg-addr { display: none !important; }
+  }
+  @keyframes bbIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @container sxc (max-width: 860px) {
+    .bb-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .bb-side { height: auto !important; min-height: 150px; }
+    .bb-mid { order: -1; }
+  }
+
+  @media (max-width: 860px) {
+    .wl-main { grid-template-columns: minmax(0, 1fr) !important; gap: 44px !important; padding: 44px 22px 48px !important; max-width: 464px !important; }
+    .wl-note { order: 2; justify-self: stretch !important; max-width: none !important; padding-top: 26px; border-top: 1px solid #e6e3da; }
+  }
+</style>
+</style>
+</helmet>
+
+<sc-if value="{{ sxOn }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height: 100vh; background: #f7f6f1; display: flex; flex-direction: column">
+    <div style="position: sticky; top: 0; z-index: 50; background: color-mix(in oklch, #f7f6f1 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid #e6e3da">
+      <div class="sx-pad" style="max-width: 1376px; box-sizing: border-box; margin: 0 auto; padding: 14px 48px; display: flex; align-items: center; gap: 18px">
+        <a href="/" style="color: #1c1b18; display: flex; align-items: center; gap: 10px; cursor: pointer">
+          <span style="font-size: 13px; color: #97948a">←</span>
+          <span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #97948a">buddy</span>
+        </a>
+        <span style="flex: 1"></span>
+        <a href="/about" style="font-size: 11.5px; cursor: pointer; color: {{ sxAboutC }}" style-hover="color: #1c1b18">about us</a>
+        <a href="/products/realtime" style="font-size: 11.5px; cursor: pointer; color: {{ sxProductsC }}" style-hover="color: #1c1b18">products</a>
+      </div>
+    </div>
+    <div class="sx-pad sx-cols" style="flex: 1; width: 100%; box-sizing: border-box; max-width: 1376px; margin: 0 auto; padding: 0 48px 60px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start">
+      <nav class="sx-side" style="position: sticky; top: 132px; margin-top: 84px; display: flex; flex-direction: column; gap: 9px">
+        <span style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #97948a; margin-bottom: 4px">{{ sxLabel }}</span>
+        <sc-for list="{{ sxSide }}" as="c" hint-placeholder-count="3"><a href="{{ c.href }}" style="display: grid; grid-template-columns: 22px 1fr; font-size: 11.5px; line-height: 1.5; cursor: pointer; color: {{ c.color }}; font-weight: {{ c.weight }}" style-hover="color: #1c1b18"><span style="color: #97948a; font-weight: 400; font-variant-numeric: tabular-nums">{{ c.n }}</span><span>{{ c.name }} <span style="color: #97948a; font-weight: 400">{{ c.soon }}</span></span></a></sc-for>
+      </nav>
+      <div style="min-width: 0; container-type: inline-size; container-name: sxc">
+        <sc-if value="{{ sxRt }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 0; background: #f7f6f1">
+
+  
+
+  <div class="rt-pad" style="max-width: 1100px; margin: 0 auto; padding: 0">
+
+    <section style="padding: 84px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+      <h1 style="margin: 0 0 20px; font-weight: 600; font-size: clamp(34px, 6vw, 68px); line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance">put buddy on the<br><span style="color: oklch(0.45 0.07 150)">{{ word }}</span><span style="display: inline-block; width: 0.16em; height: 0.84em; vertical-align: -0.05em; background: oklch(0.55 0.075 150); margin-left: 0.04em; animation: blink 1.2s steps(1) infinite"></span></h1>
+      <p style="margin: 0 0 28px; max-width: 600px; font-size: 15px; line-height: 1.65; color: #54524b; text-wrap: pretty">it sees your screen. it talks with you, out loud, in real time. and when the call ends it's already following up with everyone who was on it.</p>
+      <a href="/waitlist" style="cursor: pointer; display: inline-flex; align-items: center; font-size: 14px; background: #1c1b18; color: #f7f6f1; padding: 13px 28px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+
+      <div style="width: 100%; margin-top: 56px; border-radius: 22px; padding: clamp(12px, 2.6vw, 34px); padding-top: 18px; background: oklch(0.55 0.075 150 / 0.11); box-sizing: border-box">
+        <div style="display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3"><span sc-camel-on-click="{{ c.pick }}" style="font-size: 12.5px; padding: 6px 15px; border-radius: 100px; cursor: pointer; color: {{ c.color }}; background: {{ c.bg }}; transition: background .2s, color .2s">{{ c.name }}</span></sc-for>
+        </div>
+        <div style="text-align: left; background: #1c1b18; border-radius: 14px; overflow: hidden; box-shadow: 0 34px 70px -40px rgba(28,27,24,.6)">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px 10px; font-size: 12px; color: #a8a59b">
+            <span style="color: #f7f6f1">{{ title }}</span>
+            <span style="flex: 1"></span>
+            <span style="display: inline-flex; align-items: center; gap: 7px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(0.55 0.075 150); animation: lpPing 2.4s cubic-bezier(.4,0,.2,1) infinite"></span>buddy is taking notes</span>
+          </div>
+          <div class="rt-win" style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; padding: 0 12px">
+            <div style="position: relative; height: 380px">
+              <sc-if value="{{ notSharing }}" hint-placeholder-val="{{ true }}">
+                <div style="position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 8px">
+                  <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4"><div style="position: relative; min-height: 0; border-radius: 10px; background: #2b2a26; display: grid; place-items: center; box-shadow: inset 0 0 0 2px {{ t.ring }}; transition: box-shadow .25s">
+                    <span style="width: clamp(46px, 7vw, 72px); aspect-ratio: 1; border-radius: {{ t.radius }}; background: {{ t.bg }}; color: {{ t.fg }}; display: grid; place-items: center; font-weight: 600; font-size: clamp(18px, 2.6vw, 28px)">{{ t.initial }}</span>
+                    <span style="position: absolute; left: 9px; bottom: 7px; font-size: 11.5px; color: #e9e7e0">{{ t.name }}</span>
+                    <span style="position: absolute; right: 9px; top: 9px; display: flex; align-items: center; gap: 2px; height: 10px; opacity: {{ t.bars }}; transition: opacity .2s"><span style="width: 2px; height: 10px; border-radius: 2px; background: {{ t.barC }}; animation: rtBar .9s ease-in-out infinite"></span><span style="width: 2px; height: 10px; border-radius: 2px; background: {{ t.barC }}; animation: rtBar .9s ease-in-out .15s infinite"></span><span style="width: 2px; height: 10px; border-radius: 2px; background: {{ t.barC }}; animation: rtBar .9s ease-in-out .3s infinite"></span></span>
+                  </div></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ sharing }}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(84px, 16%, 132px); gap: 8px; animation: rtIn .35s cubic-bezier(.2,.7,.2,1) both">
+                  <div style="min-width: 0; border-radius: 10px; background: #fdfcf9; overflow: hidden; display: flex; flex-direction: column">
+                    <div style="padding: 9px 14px; border-bottom: 1px solid #efece4; background: #f7f6f1; font-size: 11px; color: #54524b; display: flex; gap: 10px"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ screen.head }}</span><span style="color: #97948a; white-space: nowrap">{{ screen.by }} is presenting</span></div>
+                    <div style="flex: 1; padding: 14px 18px; display: flex; flex-direction: column; font-size: 13px; color: #1c1b18">
+                      <sc-for list="{{ screen.rows }}" as="r" hint-placeholder-count="3"><span style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; padding: 10px 8px; border-bottom: 1px solid #efece4; background: {{ r.bg }}; border-radius: 4px"><span style="color: #54524b">{{ r.k }}</span><span>{{ r.v }}</span></span></sc-for>
+                    </div>
+                  </div>
+                  <div style="display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px">
+                    <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4"><div style="position: relative; min-height: 0; border-radius: 10px; background: #2b2a26; display: grid; place-items: center; box-shadow: inset 0 0 0 2px {{ t.ring }}; transition: box-shadow .25s">
+                    <span style="width: 34px; aspect-ratio: 1; border-radius: {{ t.radius }}; background: {{ t.bg }}; color: {{ t.fg }}; display: grid; place-items: center; font-weight: 600; font-size: 13px">{{ t.initial }}</span>
+                    <span style="position: absolute; left: 9px; bottom: 7px; font-size: 10px; color: #e9e7e0">{{ t.name }}</span>
+                    <span style="position: absolute; right: 9px; top: 9px; display: flex; align-items: center; gap: 2px; height: 10px; opacity: {{ t.bars }}; transition: opacity .2s"><span style="width: 2px; height: 10px; border-radius: 2px; background: {{ t.barC }}; animation: rtBar .9s ease-in-out infinite"></span><span style="width: 2px; height: 10px; border-radius: 2px; background: {{ t.barC }}; animation: rtBar .9s ease-in-out .15s infinite"></span><span style="width: 2px; height: 10px; border-radius: 2px; background: {{ t.barC }}; animation: rtBar .9s ease-in-out .3s infinite"></span></span>
+                  </div></sc-for>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ ended }}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; inset: 0; z-index: 3; border-radius: 10px; background: #262521; padding: clamp(14px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 10px; animation: rtIn .35s cubic-bezier(.2,.7,.2,1) both">
+                  <span style="font-size: 12.5px; color: #a8a59b; margin-bottom: 4px">the call ended. buddy is following up.</span>
+                  <sc-for list="{{ after }}" as="m" hint-placeholder-count="2">
+                    <div style="max-width: 520px; background: #fdfcf9; border-radius: 10px; padding: 11px 14px; display: flex; flex-direction: column; gap: 4px; animation: rtIn .35s cubic-bezier(.2,.7,.2,1) both">
+                      <span style="font-size: 11px; color: {{ m.headC }}">{{ m.head }}</span>
+                      <span style="font-size: 13px; line-height: 1.5; color: #1c1b18">{{ m.text }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: 88%; background: rgba(12,12,10,.78); color: #fdfcf9; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.5; opacity: {{ cap.op }}; transition: opacity .2s"><span style="color: {{ cap.c }}; font-weight: 500">{{ cap.who }}</span> {{ cap.text }}</div>
+            </div>
+            <div class="rt-notes" style="height: 380px; box-sizing: border-box; border-radius: 10px; background: #f7f6f1; padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+              <span style="flex-shrink: 0; font-size: 11.5px; color: #97948a">transcript</span>
+              <div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+                <sc-for list="{{ log }}" as="g" hint-placeholder-count="3">
+                  <sc-if value="{{ g.say }}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; line-height: 1.5; color: #1c1b18; animation: rtIn .35s cubic-bezier(.2,.7,.2,1) both"><span style="color: {{ g.whoC }}; font-weight: 500">{{ g.who }}</span> {{ g.text }}</div></sc-if>
+                  <sc-if value="{{ g.screen }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11.5px; line-height: 1.5; color: #97948a; animation: rtIn .35s cubic-bezier(.2,.7,.2,1) both">{{ g.text }}</div></sc-if>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; padding: 14px 0 16px">
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: #3a3833; color: #e9e7e0; display: grid; place-items: center; font-size: 11px"><span style="width: 6px; height: 12px; border-radius: 3px; background: #e9e7e0"></span></span>
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: #3a3833; color: #e9e7e0; display: grid; place-items: center; font-size: 11px"><span style="width: 14px; height: 10px; border-radius: 2px; background: #e9e7e0"></span></span>
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: #3a3833; color: #e9e7e0; display: grid; place-items: center; font-size: 11px; background: #f7f6f1; color: #1c1b18; font-weight: 600">cc</span>
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: #3a3833; color: #e9e7e0; display: grid; place-items: center; font-size: 11px; font-size: 15px">↑</span>
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: #3a3833; color: #e9e7e0; display: grid; place-items: center; font-size: 11px; font-size: 15px">⋯</span>
+            <span style="height: 38px; padding: 0 20px; border-radius: 100px; background: oklch(0.55 0.16 28); color: #fdfcf9; display: grid; place-items: center; font-size: 12px">leave</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 150px 0 0; display: flex; flex-direction: column; gap: 120px">
+
+
+      <div data-rise="1" class="rt-row" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center">
+        <div style="border-radius: 20px; background: #ebe8df; padding: clamp(16px, 3vw, 34px)">
+          <div style="background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(28,27,24,.35)">
+            <div style="padding: 9px 14px; border-bottom: 1px solid #efece4; background: #f7f6f1; font-size: 11px; color: #97948a">rachel is sharing her screen</div>
+            <div style="padding: 6px 18px 12px; font-size: 12.5px; border-bottom: 1px solid #efece4">
+              <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) 60px minmax(0, 1fr); gap: 12px; padding: 8px 0; color: #97948a; font-size: 10.5px"><span>account</span><span>seats</span><span>status</span></div>
+              <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) 60px minmax(0, 1fr); gap: 12px; padding: 8px 6px; margin: 0 -6px; border-radius: 5px; background: oklch(0.55 0.075 150 / 0.1)"><span>halden health</span><span>42</span><span style="color: oklch(0.45 0.07 150)">active</span></div>
+              <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) 60px minmax(0, 1fr); gap: 12px; padding: 8px 6px; margin: 0 -6px; border-radius: 5px; background: oklch(0.55 0.075 150 / 0.1)"><span>halden health</span><span>8</span><span style="color: oklch(0.45 0.07 150)">on hold</span></div>
+            </div>
+            <div style="padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; line-height: 1.55">
+              <span><span style="color: #97948a">dev:</span> buddy, put those numbers in the renewal.</span>
+              <span style="color: oklch(0.42 0.07 150)"><span style="color: oklch(0.45 0.07 150)">buddy:</span> done. 42 active at $28, 8 left on hold.</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-weight: 600; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance">it sees your screen.</h2>
+          <p style="margin: 0; max-width: 410px; font-size: 14.5px; line-height: 1.7; color: #54524b; text-wrap: pretty">share a sheet, a deck, a design or a bug. buddy reads it live, like the person sitting next to you. say "use those numbers" and it knows which ones.</p>
+        </div>
+      </div>
+
+      <div data-rise="1" class="rt-row" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-weight: 600; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance">it talks with you.</h2>
+          <p style="margin: 0; max-width: 410px; font-size: 14.5px; line-height: 1.7; color: #54524b; text-wrap: pretty">out loud, in the call, as it happens. hand it work mid-sentence. if the answer is with someone who isn't there, it messages them and tells you what they said.</p>
+        </div>
+        <div style="border-radius: 20px; background: #1c1b18; color: #f7f6f1; padding: clamp(22px, 3.4vw, 38px); display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.6">
+          <span style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid #3a3833"><span style="color: #a8a59b">9:05</span><span><span style="color: #a8a59b">dev:</span> buddy, is halden on the vendor portal yet?</span></span>
+          <span style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid #3a3833"><span style="color: #a8a59b">9:05</span><span><span style="color: oklch(0.78 0.08 150)">buddy:</span> priya would know, and she's not on this call. asking her now.</span></span>
+          <span style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid #3a3833"><span style="color: #a8a59b">9:06</span><span><span style="color: #a8a59b">priya, in slack:</span> not yet. i can add them today.</span></span>
+          <span style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 11px 0 0"><span style="color: #a8a59b">9:06</span><span><span style="color: oklch(0.78 0.08 150)">buddy:</span> priya says not yet. she'll add them today.</span></span>
+        </div>
+      </div>
+
+      <div data-rise="1" class="rt-row" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center">
+        <div style="order: 2; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-weight: 600; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance">it follows up with everyone.</h2>
+          <p style="margin: 0; max-width: 410px; font-size: 14.5px; line-height: 1.7; color: #54524b; text-wrap: pretty">it knows who said what. so rachel gets the form she promised to sign, dev gets asked for the approval that's his to give, and each message lands where that person already works.</p>
+        </div>
+        <div style="border-radius: 20px; background: oklch(0.55 0.075 150 / 0.12); padding: clamp(16px, 3vw, 34px); display: flex; flex-direction: column; gap: 12px">
+          <div style="background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; color: #97948a">email to rachel · 9:16</span>
+            <span style="font-size: 13px; line-height: 1.6">on the call you said you'd send the signed order form by thursday. the form is attached, with 42 seats filled in.</span>
+          </div>
+          <div style="background: #fdfcf9; border: 1px solid oklch(0.66 0.085 75 / 0.55); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px">
+            <span style="font-size: 11px; color: oklch(0.47 0.09 70)">slack to dev · needs his yes</span>
+            <span style="font-size: 13px; line-height: 1.6">the renewal is ready: 42 seats at $28, as you said on the call. ok to send it to rachel?</span>
+            <span style="display: flex; gap: 8px"><span style="font-size: 11.5px; color: #54524b; border: 1px solid #e6e3da; padding: 4px 13px; border-radius: 6px">decline</span><span style="font-size: 11.5px; color: #f7f6f1; background: #1c1b18; padding: 4px 13px; border-radius: 6px">approve</span></span>
+          </div>
+          <div style="background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; color: #97948a">slack to priya · 9:16</span>
+            <span style="font-size: 13px; line-height: 1.6">you took adding halden to the vendor portal. want me to do it? i have the login.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 150px 0 0">
+      <div data-rise="1" style="border-radius: 24px; background: #1c1b18; color: #f7f6f1; padding: clamp(48px, 8vw, 96px) 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+        <h2 style="margin: 0; font-weight: 600; font-size: clamp(30px, 5vw, 56px); letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance">put buddy on your next call.</h2>
+        <p style="margin: 0; font-size: 15px; color: #a8a59b">add it to the invite like anyone else.</p>
+        <a href="/waitlist" style="cursor: pointer; margin-top: 6px; font-size: 14px; background: #f7f6f1; color: #1c1b18; padding: 13px 28px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+      </div>
+    </section>
+
+    
+  </div>
+</div>
+        </sc-if>
+        <sc-if value="{{ sxPg }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 0; background: #f7f6f1">
+
+  
+
+  <div class="pg-pad" style="max-width: 1160px; margin: 0 auto; padding: 0">
+
+    <section style="padding: 84px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+      <span style="margin-bottom: 18px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #f7f6f1; background: #1c1b18; padding: 3px 11px; border-radius: 100px">coming soon</span>
+      <h1 style="margin: 0 0 20px; font-weight: 600; font-size: clamp(34px, 6vw, 68px); line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance">bring your <span style="color: oklch(0.45 0.07 150)">{{ word }}</span><span style="display: inline-block; width: 0.16em; height: 0.84em; vertical-align: -0.05em; background: oklch(0.55 0.075 150); margin: 0 0.12em 0 0.04em; animation: blink 1.2s steps(1) infinite"></span><br>into the chat.</h1>
+      <p style="margin: 0 0 28px; max-width: 600px; font-size: 15px; line-height: 1.65; color: #54524b; text-wrap: pretty">stop emailing each other what your ai said. a page puts you, them and buddy in one chat, and buddy does the work where everyone can see it.</p>
+      <a href="/waitlist" style="cursor: pointer; display: inline-flex; align-items: center; font-size: 14px; background: #1c1b18; color: #f7f6f1; padding: 13px 28px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+
+      <div style="width: 100%; margin-top: 56px; border-radius: 22px; padding: clamp(12px, 2.6vw, 34px); padding-top: 18px; background: oklch(0.55 0.075 150 / 0.11); box-sizing: border-box">
+        <div style="display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><span sc-camel-on-click="{{ c.pick }}" style="font-size: 12.5px; padding: 6px 15px; border-radius: 100px; cursor: pointer; color: {{ c.color }}; background: {{ c.bg }}; transition: background .2s, color .2s">{{ c.name }}</span></sc-for>
+        </div>
+        <div style="text-align: left; border: 1px solid #c4c1b6; background: #fdfcf9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(28,27,24,.04), 0 34px 70px -44px rgba(28,27,24,.45)">
+          <div style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 18px; background: #1c1b18; color: #f7f6f1; font-size: 12px">
+            <span style="flex-shrink: 0; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #1c1b18; background: #f7f6f1; padding: 2px 9px; border-radius: 100px">page</span>
+            <span style="font-weight: 500; white-space: nowrap">{{ sc.page }}</span>
+            <span style="color: #a8a59b; white-space: nowrap">of {{ sc.parent }}</span>
+            <span style="flex: 1"></span>
+            <span class="pg-addr" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a8a59b; font-size: 11px">{{ sc.addr }}</span>
+          </div>
+          <div class="pg-win" style="display: grid; grid-template-columns: 46px minmax(0, 1fr) 236px">
+            <div class="pg-rail" style="border-right: 1px solid #e6e3da; background: #f7f6f1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 0">
+              <sc-for list="{{ rail }}" as="r" hint-placeholder-count="3"><span style="writing-mode: vertical-rl; rotate: 180deg; font-size: 11px; letter-spacing: 0.14em; padding: 10px 0; color: {{ r.c }}; border-right: 2px solid {{ r.rule }}; width: 100%; box-sizing: border-box; display: flex; justify-content: center">{{ r.name }}</span></sc-for>
+            </div>
+            <div style="min-width: 0; display: flex; flex-direction: column">
+              <div style="height: 372px; overflow: hidden; padding: 20px 24px 8px; display: flex; flex-direction: column; justify-content: flex-end; gap: 13px">
+                <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+                  <div style="display: flex; flex-direction: {{ m.dir }}; align-items: flex-start; gap: 10px; animation: pgIn .35s cubic-bezier(.2,.7,.2,1) both">
+                    <span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 26%; background: {{ m.bg }}; color: {{ m.fg }}; display: grid; place-items: center; font-weight: 600; font-size: 12px">{{ m.initial }}</span>
+                    <div style="min-width: 0; max-width: 76%; display: flex; flex-direction: column; align-items: {{ m.align }}; gap: 4px">
+                      <span style="font-size: 10.5px; color: #97948a"><span style="color: {{ m.nameC }}">{{ m.name }}</span> {{ m.org }}</span>
+                      <span style="font-size: 13px; line-height: 1.6; padding: 9px 13px; border-radius: {{ m.radius }}; background: {{ m.bub }}; border: 1px solid {{ m.line }}; color: #1c1b18; text-wrap: pretty">{{ m.text }}</span>
+                      <sc-if value="{{ m.hasFile }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #54524b; border: 1px solid #e6e3da; background: #fdfcf9; padding: 4px 10px; border-radius: 6px">▤ {{ m.file }}</span></sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+                <div style="height: 16px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: #97948a; opacity: {{ typingOp }}; transition: opacity .2s">
+                  <span style="display: inline-flex; gap: 3px"><span style="width: 4px; height: 4px; border-radius: 50%; background: oklch(0.55 0.075 150); animation: pgDot 1s infinite"></span><span style="width: 4px; height: 4px; border-radius: 50%; background: oklch(0.55 0.075 150); animation: pgDot 1s .2s infinite"></span><span style="width: 4px; height: 4px; border-radius: 50%; background: oklch(0.55 0.075 150); animation: pgDot 1s .4s infinite"></span></span>buddy is working
+                </div>
+              </div>
+              <div style="margin: 0 24px 20px; padding: 11px 14px; border: 1px solid #e6e3da; border-radius: 8px; background: #fdfcf9; font-size: 12.5px; color: #97948a">message {{ sc.page }}</div>
+            </div>
+            <div class="pg-side" style="border-left: 1px solid #e6e3da; background: #f7f6f1; padding: 18px 16px; display: flex; flex-direction: column; gap: 22px; font-size: 11.5px">
+              <div style="display: flex; flex-direction: column; gap: 9px">
+                <span style="color: #97948a">people</span>
+                <sc-for list="{{ people }}" as="p" hint-placeholder-count="3">
+                  <span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 26%; background: {{ p.bg }}; color: {{ p.fg }}; display: grid; place-items: center; font-weight: 600; font-size: 10px">{{ p.initial }}</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1c1b18">{{ p.name }} <span style="color: #97948a">{{ p.org }}</span></span></span>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 7px">
+                <span style="color: #97948a">files</span>
+                <sc-for list="{{ files }}" as="f" hint-placeholder-count="2">
+                  <span style="padding: 7px 10px; border: 1px solid {{ f.line }}; background: #fdfcf9; border-radius: 6px; color: #1c1b18; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: pgIn .35s cubic-bezier(.2,.7,.2,1) both">{{ f.name }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 150px 0 0">
+      <h2 data-rise="1" style="margin: 0 0 40px; font-weight: 600; font-size: clamp(28px, 4.2vw, 46px); letter-spacing: -0.04em; line-height: 1.08; max-width: 760px; text-wrap: balance">today, everyone asks their own ai. then you email each other the answers.</h2>
+      <div data-rise="1" class="pg-split" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px">
+        <div style="border: 1px dashed #c4c1b6; border-radius: 20px; padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-size: 12.5px; color: #97948a">today</span>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
+            <div style="border: 1px solid #e6e3da; background: #f7f6f1; border-radius: 10px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0"><span style="font-size: 10.5px; color: #97948a">your ai chat</span><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px"><span style="font-size: 10px; color: #97948a">you</span><span style="max-width: 92%; font-size: 12px; line-height: 1.55; padding: 7px 11px; border-radius: 9px 3px 9px 9px; background: #f1efe8; border: 1px solid #e6e3da; color: #54524b">summarize the seat numbers rachel sent</span></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="font-size: 10px; color: #97948a">ai</span><span style="max-width: 92%; font-size: 12px; line-height: 1.55; padding: 7px 11px; border-radius: 3px 9px 9px 9px; background: #fdfcf9; border: 1px solid #e6e3da; color: #54524b">here's a summary.</span></div></div>
+            <div style="border: 1px solid #e6e3da; background: #f7f6f1; border-radius: 10px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0"><span style="font-size: 10.5px; color: #97948a">rachel's ai chat</span><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px"><span style="font-size: 10px; color: #97948a">rachel</span><span style="max-width: 92%; font-size: 12px; line-height: 1.55; padding: 7px 11px; border-radius: 9px 3px 9px 9px; background: #f1efe8; border: 1px solid #e6e3da; color: #54524b">what did northloop mean by 42 seats?</span></div><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="font-size: 10px; color: #97948a">ai</span><span style="max-width: 92%; font-size: 12px; line-height: 1.55; padding: 7px 11px; border-radius: 3px 9px 9px 9px; background: #fdfcf9; border: 1px solid #e6e3da; color: #54524b">i don't have that context.</span></div></div>
+          </div>
+          <div style="border: 1px solid #e6e3da; background: #f7f6f1; border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #54524b"><span style="font-size: 10.5px; color: #97948a">email · re: re: re: seat counts</span><span>"see attached, v3. ignore the one from tuesday."</span></div>
+          <span style="margin-top: auto; font-size: 13.5px; line-height: 1.6; color: #54524b">two private chats and an email thread. nobody sees the work, and the ai on each side knows half the story.</span>
+        </div>
+        <div style="border: 1px solid #c4c1b6; background: #fdfcf9; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 18px; background: #1c1b18; color: #f7f6f1; font-size: 12px"><span style="font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #1c1b18; background: #f7f6f1; padding: 1px 8px; border-radius: 100px">page</span><span style="font-weight: 500">halden pilot</span></div>
+          <div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px"><span style="font-size: 10px; color: #97948a">rachel · halden health</span><span style="max-width: 88%; font-size: 12.5px; line-height: 1.55; padding: 8px 12px; border-radius: 9px 3px 9px 9px; background: #f1efe8; border: 1px solid #e6e3da; color: #1c1b18">can we get the q1 seat counts before thursday?</span></div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="font-size: 10px; color: oklch(0.45 0.07 150)">buddy</span><span style="max-width: 88%; font-size: 12.5px; line-height: 1.55; padding: 8px 12px; border-radius: 3px 9px 9px 9px; background: oklch(0.55 0.075 150 / 0.08); border: 1px solid oklch(0.55 0.075 150 / 0.3); color: #1c1b18">pulled them from your sheet. 50 seats.</span></div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px"><span style="font-size: 10px; color: #97948a">noah · northloop</span><span style="max-width: 88%; font-size: 12.5px; line-height: 1.55; padding: 8px 12px; border-radius: 9px 3px 9px 9px; background: #f1efe8; border: 1px solid #e6e3da; color: #1c1b18">42. the other 8 are on hold.</span></div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="font-size: 10px; color: oklch(0.45 0.07 150)">buddy</span><span style="max-width: 88%; font-size: 12.5px; line-height: 1.55; padding: 8px 12px; border-radius: 3px 9px 9px 9px; background: oklch(0.55 0.075 150 / 0.08); border: 1px solid oklch(0.55 0.075 150 / 0.3); color: #1c1b18">fixed. 42 through march. the summary is in files.</span></div>
+            <span style="margin-top: auto; padding-top: 10px; font-size: 13.5px; line-height: 1.6; color: #1c1b18">one chat. buddy does it once, both sides see it, and the correction happens in the open.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 150px 0 0">
+      <h2 data-rise="1" style="margin: 0 0 40px; font-weight: 600; font-size: clamp(28px, 4.2vw, 46px); letter-spacing: -0.04em; line-height: 1.08; max-width: 720px; text-wrap: balance">what you get on a page.</h2>
+
+      <div class="pg-bento" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+
+        <div data-rise="1" style="grid-column: span 4; border-radius: 20px; background: oklch(0.55 0.075 150 / 0.13); padding: 30px 32px 0; display: flex; flex-direction: column; gap: 26px; overflow: hidden; min-height: 400px">
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 520px">
+            <span style="font-size: 12.5px; color: oklch(0.40 0.06 150)">it does the work</span>
+            <span style="font-size: clamp(20px, 2.3vw, 26px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance">buddy has its own computer. it opens the sheet, pulls the numbers and makes the file.</span>
+          </div>
+          <div style="margin-top: auto; background: #fdfcf9; border: 1px solid #c4c1b6; border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 24px 50px -30px rgba(28,27,24,.35)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid #efece4; background: #f7f6f1">
+              <span style="display: flex; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #e6e3da"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #e6e3da"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #e6e3da"></span></span>
+              <span style="flex: 1; min-width: 0; font-size: 11px; color: #54524b; background: #fdfcf9; border: 1px solid #e6e3da; border-radius: 6px; padding: 3px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">sheets · seat-counts-q1.xlsx</span>
+              <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; color: oklch(0.45 0.07 150); white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: oklch(0.55 0.075 150); animation: lpPing 2.4s cubic-bezier(.4,0,.2,1) infinite"></span>buddy is driving</span>
+            </div>
+            <div style="padding: 6px 18px 16px; font-size: 12px">
+              <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) 70px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #efece4; color: #97948a; font-size: 10.5px"><span>account</span><span>seats</span><span>status</span></div>
+              <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) 70px minmax(0, 1fr); gap: 12px; padding: 8px 6px; margin: 0 -6px; border-radius: 5px; background: oklch(0.55 0.075 150 / 0.1)"><span>halden health</span><span style="font-variant-numeric: tabular-nums">42</span><span style="color: oklch(0.45 0.07 150); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">active</span></div>
+              <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) 70px minmax(0, 1fr); gap: 12px; padding: 8px 0; color: #97948a"><span>halden health</span><span style="font-variant-numeric: tabular-nums">8</span><span>on hold</span></div>
+              <div style="display: flex; align-items: center; gap: 9px; margin-top: 8px; padding-top: 12px; border-top: 1px solid #efece4; color: #54524b"><span style="color: oklch(0.55 0.075 150)">→</span><span style="border: 1px solid oklch(0.55 0.075 150 / 0.45); background: #fdfcf9; padding: 3px 10px; border-radius: 6px">▤ seat-summary.pdf</span><span style="color: #97948a">added to the page's files</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-rise="1" style="grid-column: span 2; border-radius: 20px; background: #1c1b18; color: #f7f6f1; padding: 30px 30px 28px; display: flex; flex-direction: column; gap: 26px; min-height: 400px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12.5px; color: #a8a59b">no sign-up</span>
+            <span style="font-size: clamp(20px, 2.3vw, 26px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance">the people you invite don't make an account.</span>
+          </div>
+          <div style="margin-top: auto; display: flex; flex-direction: column; font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.2">
+            <span>chat</span><span style="color: #a8a59b">files</span><span style="color: #6b685f">inbox</span>
+          </div>
+          <span style="font-size: 12.5px; color: #a8a59b">that's all they see.</span>
+        </div>
+
+        <div data-rise="1" style="grid-column: span 2; border-radius: 20px; background: #fdfcf9; border: 1px solid #e6e3da; padding: 30px 32px 30px; display: flex; flex-direction: column; gap: 26px; min-height: 360px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12.5px; color: #54524b">email</span>
+            <span style="font-size: clamp(20px, 2.3vw, 26px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance">cc the page on an email thread. buddy reads it and answers in the chat.</span>
+          </div>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+            <div style="border: 1px solid #e6e3da; background: #f7f6f1; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 12px">
+              <span style="color: #97948a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">cc buddy-halden-pilot@northloop.trybuddynow.com</span>
+              <span style="color: #1c1b18">rachel: signed order form attached.</span>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 9px"><span style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 26%; background: oklch(0.55 0.075 150 / 0.14); color: oklch(0.45 0.07 150); display: grid; place-items: center; font-weight: 600; font-size: 11.5px">b</span><span style="font-size: 12.5px; line-height: 1.6; padding: 8px 12px; border-radius: 3px 9px 9px 9px; background: oklch(0.55 0.075 150 / 0.08); border: 1px solid oklch(0.55 0.075 150 / 0.3)">got rachel's email. the order form is in files.</span></div>
+          </div>
+        </div>
+
+        <div data-rise="1" style="grid-column: span 4; border-radius: 20px; background: #ebe8df; padding: 30px 32px 30px; display: flex; flex-direction: column; gap: 26px; overflow: hidden; min-height: 400px">
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 460px">
+            <span style="font-size: 12.5px; color: #54524b">invite</span>
+            <span style="font-size: clamp(20px, 2.3vw, 26px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance">type their email. they get a link and they are in.</span>
+          </div>
+          <div style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end">
+            <div style="background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 12px; padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 50px -30px rgba(28,27,24,.35)">
+              <span style="font-size: 12.5px; font-weight: 500">new page</span>
+              <span style="font-size: 12px; padding: 8px 10px; border: 1px solid oklch(0.55 0.075 150 / 0.5); border-radius: 6px">halden pilot</span>
+              <span style="display: flex; align-items: center; gap: 9px; padding: 6px 9px; border: 1px solid #e6e3da; background: #f7f6f1; border-radius: 6px; font-size: 12px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #e6e3da; color: #54524b; font-size: 10px; display: grid; place-items: center">r</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">rachel@haldenhealth.com</span></span>
+              <span style="display: flex; align-items: center; gap: 9px; padding: 6px 9px; border: 1px solid #e6e3da; background: #f7f6f1; border-radius: 6px; font-size: 12px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #e6e3da; color: #54524b; font-size: 10px; display: grid; place-items: center">t</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">tom.reyes@haldenhealth.com</span></span>
+              <span style="align-self: flex-end; font-size: 11.5px; background: #1c1b18; color: #f7f6f1; padding: 6px 14px; border-radius: 6px">create page</span>
+            </div>
+            <div style="background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 12px; padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 13px; box-shadow: 0 24px 50px -30px rgba(28,27,24,.35)">
+              <span style="font-size: 11px; color: #97948a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">to rachel@haldenhealth.com</span>
+              <span style="font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4">noah added you to halden pilot on buddy.</span>
+              <span style="align-self: flex-start; font-size: 12.5px; background: #1c1b18; color: #f7f6f1; padding: 8px 20px; border-radius: 7px">continue</span>
+            </div>
+          </div>
+        </div>
+
+        <div data-rise="1" class="pg-split" style="grid-column: span 6; border-radius: 20px; background: #f1efe8; padding: 34px 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12.5px; color: #54524b">private stays private</span>
+            <span style="font-size: clamp(20px, 2.3vw, 26px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; text-wrap: balance">a page starts empty. your team's logins, files and what buddy knows about you stay with your team.</span>
+          </div>
+          <div style="background: #fdfcf9; border: 1px solid #e6e3da; border-radius: 12px; padding: 6px 18px; display: flex; flex-direction: column; font-size: 13px">
+            <span style="display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid #efece4"><span style="flex: 1; white-space: nowrap">its own computer</span><span style="font-size: 11.5px; color: #97948a; text-align: right">asleep until needed</span></span>
+            <span style="display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid #efece4"><span style="flex: 1; white-space: nowrap">its own files</span><span style="font-size: 11.5px; color: #97948a">whatever people add</span></span>
+            <span style="display: flex; align-items: baseline; gap: 10px; padding: 11px 0"><span style="flex: 1; white-space: nowrap">its own memory</span><span style="font-size: 11.5px; color: #97948a">only what happens here</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 150px 0 0">
+      <div data-rise="1" style="border-radius: 24px; background: #1c1b18; color: #f7f6f1; padding: clamp(48px, 8vw, 96px) 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+        <h2 style="margin: 0; font-weight: 600; font-size: clamp(32px, 5.4vw, 60px); letter-spacing: -0.045em; line-height: 1.05">make a page.</h2>
+        <p style="margin: 0; font-size: 15px; color: #a8a59b">it takes a name and an email.</p>
+        <a href="/waitlist" style="cursor: pointer; margin-top: 6px; font-size: 14px; background: #f7f6f1; color: #1c1b18; padding: 13px 28px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+      </div>
+    </section>
+
+    
+  </div>
+</div>
+        </sc-if>
+        <sc-if value="{{ sxBb }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: calc(100vh - 150px); background: #f7f6f1; display: flex; flex-direction: column">
+
+  
+
+  <div class="bb-pad" style="flex: 1; width: 100%; box-sizing: border-box; max-width: 1100px; margin: 0 auto; padding: 0">
+
+    <section style="padding: 84px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+      <span style="margin-bottom: 18px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #f7f6f1; background: #1c1b18; padding: 3px 11px; border-radius: 100px">coming soon</span>
+      <h1 style="margin: 0 0 22px; font-weight: 600; font-size: clamp(32px, 5.6vw, 64px); line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance">your buddy works with<br><span style="color: oklch(0.45 0.07 150)">{{ word }}</span><span style="display: inline-block; width: 0.16em; height: 0.84em; vertical-align: -0.05em; background: oklch(0.55 0.075 150); margin-left: 0.04em; animation: blink 1.2s steps(1) infinite"></span></h1>
+      <p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.75; color: #54524b; text-wrap: pretty">yours writes to theirs and they sort it out. each one checks with its own team before anything that matters.</p>
+      <a href="/waitlist" style="cursor: pointer; margin-top: 28px; display: inline-flex; align-items: center; font-size: 14px; background: #1c1b18; color: #f7f6f1; padding: 13px 28px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+    </section>
+
+    <section style="padding: 56px 0 0">
+      <div style="border-radius: 22px; background: oklch(0.55 0.075 150 / 0.11); padding: clamp(12px, 2.6vw, 30px)">
+      <div class="bb-grid" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: stretch">
+
+        <sc-for list="{{ sides }}" as="t" hint-placeholder-count="1">
+          <div class="bb-side" style="order: {{ t.order }}; height: 400px; box-sizing: border-box; border: 1px solid #e6e3da; background: #fdfcf9; border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="flex: 1; font-size: 13px; font-weight: 500">{{ t.team }}</span>
+              <sc-for list="{{ t.people }}" as="p" hint-placeholder-count="2"><span title="{{ p.name }}" style="width: 22px; height: 22px; border-radius: 50%; background: {{ p.bg }}; color: {{ p.fg }}; display: grid; place-items: center; font-weight: 600; font-size: 10px">{{ p.initial }}</span></sc-for>
+            </div>
+            <span style="font-size: 11.5px; line-height: 1.5; color: {{ t.allowC }}; transition: color .5s">{{ t.allow }}</span>
+            <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px">
+              <sc-for list="{{ t.checks }}" as="c" hint-placeholder-count="0">
+                <div style="display: flex; flex-direction: column; gap: 2px; animation: bbIn .5s cubic-bezier(.2,.7,.2,1) both">
+                  <span style="font-size: 10.5px; color: {{ c.whoC }}">{{ c.who }}</span>
+                  <span style="font-size: 12.5px; line-height: 1.55; color: #1c1b18; text-wrap: pretty">{{ c.text }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+
+        <div class="bb-mid" style="order: 2; height: 400px; box-sizing: border-box; border-radius: 14px; background: #fdfcf9; border: 1px solid #c4c1b6; padding: 18px 20px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(28,27,24,.4)">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: #54524b">
+            <span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 22px; height: 22px; border-radius: 26%; background: #1c1b18; color: #f7f6f1; display: grid; place-items: center; font-weight: 700; font-size: 11px">b</span><span>{{ lPoss }}</span></span>
+            <span style="flex: 1; border-top: 1px dashed #c4c1b6"></span>
+            <span style="display: inline-flex; align-items: center; gap: 7px"><span>{{ rPoss }}</span><span style="width: 22px; height: 22px; border-radius: 26%; background: #fdfcf9; color: #1c1b18; border: 1px solid #c4c1b6; box-sizing: border-box; display: grid; place-items: center; font-weight: 700; font-size: 11px">b</span></span>
+          </div>
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+            <sc-for list="{{ thread }}" as="m" hint-placeholder-count="0">
+              <div style="align-self: {{ m.align }}; max-width: 84%; font-size: 13px; line-height: 1.55; padding: 9px 13px; border-radius: {{ m.radius }}; background: {{ m.bg }}; color: {{ m.fg }}; border: 1px solid {{ m.line }}; text-wrap: pretty; animation: bbIn .5s cubic-bezier(.2,.7,.2,1) both">{{ m.text }}</div>
+            </sc-for>
+            <span style="align-self: center; font-size: 11.5px; color: #97948a; height: 18px; opacity: {{ waitOp }}; transition: opacity .4s">{{ wait }}</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section style="padding: 90px 0 0">
+      <div style="border-radius: 18px; background: #1c1b18; color: #f7f6f1; padding: 30px 34px; display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 5px">
+          <h2 style="margin: 0; font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.03em; line-height: 1.15">give buddy a seat.</h2>
+          <p style="margin: 0; font-size: 13.5px; color: #a8a59b">it starts on the next thing you ask.</p>
+        </div>
+        <a href="/waitlist" style="cursor: pointer; flex-shrink: 0; font-size: 13px; background: #f7f6f1; color: #1c1b18; padding: 11px 24px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+      </div>
+    </section>
+  </div>
+
+  
+</div>
+        </sc-if>
+        <sc-if value="{{ sxAbout }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 0; background: #f7f6f1">
+
+  
+
+  <div class="ab-pad" style="max-width: 1100px; margin: 0 auto; padding: 0">
+
+    <article style="max-width: 660px; margin: 0 auto; padding: 96px 0 0">
+      <h1 style="margin: 0 0 56px; font-weight: 600; font-size: clamp(36px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.045em">The Human Touch</h1>
+
+      <div style="display: flex; flex-direction: column; gap: 26px; font-size: 15px; line-height: 1.85; color: #33312c; text-wrap: pretty">
+        <p style="margin: 0">Five years ago I ventured out to begin building the future of human computer interaction through a project called ark (automated resource knowledgebase). In an era pre ChatGPT and without an inkling of knowledge about NLP, the project started on a rocky foundation.</p>
+
+        <p style="margin: 0">The following year OpenAI launched a product which reignited hope in my vision and I spent the next years learning with builders from MIT, GT, UIC, BU, industry and more. Ark became ArkOS, an open source platform for stateful small model agent harness development. We wanted to build memory for LLMs, then chat gpt launched memory. We pivoted to local ai hardware, then rabbit r1 dropped. A year later I decided all LLMs needed standardized tool calling, so we sketched out a protocol (which included auth), a few months later Anthropic released MCP. Eventually, I had the grand idea of AI native in browser, and less than 24 hours later OpenAI released Atlas. Spring of 2026 arrived and we began creating the personal agent, with browser use, mcp, and tool calling. Ark took root on an unstable foundation and it showed. Tasks were completed once every ten tries and took minutes to error out.</p>
+
+        <p style="margin: 0">That summer our dev server went offline while I was miles away. While it was offline, I took the time to design and build what we needed. A general agent harness which prioritizes model capability and reliability. In pursuit of stronger integration I began building a bespoke computer harness and a bespoke browser harness as each browser tool package used fell short or cluttered the hands of the agent with disjoint abilities.</p>
+
+        <div style="margin: 10px 0; border: 1px solid #e6e3da; background: #fdfcf9; border-radius: 12px; padding: 6px 22px; font-size: 14px; line-height: 1.7; color: #1c1b18">
+          <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #efece4"><span style="color: #97948a">At its core</span><span>a really cool harness and lifecycle manager</span></div>
+          <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0"><span style="color: #97948a">In its hands</span><span>an inbox, a computer, a scratchpad, memories, logins</span></div>
+        </div>
+
+        <p style="margin: 0">Seeing the power of the generalist, I decided to expand it beyond its origins and work to help the thing that made this journey all possible. I noticed through my summer work, everyone used AI, separately accumulating context. I wanted to build a ledger of these open items and communications and noticed Almanac YC and Glean. Noticing that I would still need to build a way for the agent to contact people to get unstuck given this information, instead I set out to solve the integration problem, giving everyone access to the same tools to then solve the context problem. Instead of 1,000,000 sessions across an organization, one entity can become an equalizer learning and becoming a tool, not for replacement but for collaboration.</p>
+
+        <p style="margin: 0">Agents complete 42% of long horizon tasks (OSWorld, 2026). I believe this is an issue with the benchmark itself. The last mile of work does not solely lie in model training, it lies in what makes your team unique and AI will never replace that. Instead of making replacements, Buddy aims to become another member of your team, communicating, following up, receiving feedback, and speaking like any other.</p>
+
+        <p style="margin: 10px 0; font-size: clamp(24px, 3.4vw, 34px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; color: #1c1b18">The Human Touch.</p>
+
+        <p style="margin: 0">I don't believe we're finished, but we're surely much closer than 5 years ago. I hope 5 years from now we will be even closer to finding better liaisons for human computer interaction. Integrations with the real world aiming to supplement, collaborate, and coexist.</p>
+      </div>
+
+      <div style="margin-top: 72px; padding-top: 40px; border-top: 1px solid #e6e3da; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-weight: 600; font-size: clamp(22px, 2.8vw, 28px); letter-spacing: -0.03em; line-height: 1.2">Who are we?</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.85; color: #33312c; text-wrap: pretty">We're people dedicated to making that future a reality and I see many who want to join us.</p>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.85; color: #1c1b18">nate &amp; vin</p>
+        <a href="mailto:trybuddynow@gmail.com" style="align-self: flex-start; font-size: 13px; color: #1c1b18; text-decoration: underline; text-decoration-color: #c4c1b6; text-underline-offset: 4px" style-hover="text-decoration-color: #1c1b18">contact us</a>
+      </div>
+    </article>
+
+    <section style="padding: 96px 0 0">
+      <div style="border-radius: 18px; background: #1c1b18; color: #f7f6f1; padding: 30px 34px; display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 5px">
+          <h2 style="margin: 0; font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.03em; line-height: 1.15">give buddy a seat.</h2>
+          <p style="margin: 0; font-size: 13.5px; color: #a8a59b">it starts on the next thing you ask.</p>
+        </div>
+        <a href="/waitlist" style="cursor: pointer; flex-shrink: 0; font-size: 13px; background: #f7f6f1; color: #1c1b18; padding: 11px 24px; border-radius: 100px" style-hover="background: oklch(0.55 0.075 150); color: #f7f6f1">request access</a>
+      </div>
+    </section>
+
+    
+  </div>
+</div>
+        </sc-if>
+      </div>
+    </div>
+    <div class="sx-pad" style="width: 100%; box-sizing: border-box; max-width: 1376px; margin: 0 auto; padding: 0 48px">
+      <footer style="border-top: 1px solid #e6e3da; padding: 22px 0 34px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 11px; color: #97948a">
+        <span>© 2026 buddy</span>
+        <span style="flex: 1"></span>
+        <a href="/about" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">about us</a>
+        <a href="/products/realtime" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">products</a>
+        <a href="/privacy" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">privacy</a>
+        <a href="/terms" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">terms</a>
+        <a href="mailto:trybuddynow@gmail.com" style="color: #97948a" style-hover="color: #1c1b18">contact us</a>
+      </footer>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ wlOn }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height: 100vh; background: #f7f6f1; display: flex; flex-direction: column">
+    <div style="height: 62px; box-sizing: border-box; border-bottom: 1px solid #e6e3da">
+      <div class="sx-pad" style="max-width: 1376px; height: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 48px; display: flex; align-items: center; justify-content: space-between">
+        <a href="/" style="color: #1c1b18; display: flex; align-items: center; gap: 10px; cursor: pointer">
+          <span style="position: relative; display: inline-grid; place-items: center; width: 26px; height: 26px"><span style="font-weight: 700; font-size: 18px; letter-spacing: -0.04em">b</span><span style="position: absolute; top: -1px; right: -4px; width: 5px; height: 5px; border-radius: 50%; background: oklch(0.55 0.075 150); animation: lpPing 2.4s cubic-bezier(.4,0,.2,1) infinite"></span></span>
+          <span style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #97948a">buddy</span>
+          <span class="fs-rp" style="font-size: 10px; letter-spacing: .04em; color: #97948a; border: 1px solid #e6e3da; border-radius: 100px; padding: 2px 9px; white-space: nowrap">research preview</span>
+        </a>
+        <a href="https://app.trybuddynow.com/app/" style="cursor: pointer; white-space: nowrap; font-size: 12px; color: #54524b; border: 1px solid #e6e3da; background: #fdfcf9; padding: 6px 15px; border-radius: 100px" style-hover="border-color: #c4c1b6; color: #1c1b18">sign in</a>
+      </div>
+    </div>
+
+    <main class="wl-main" style="flex: 1; width: 100%; box-sizing: border-box; max-width: 1000px; margin: 0 auto; padding: 72px 48px 64px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 88px; align-items: center">
+      <aside class="wl-note" style="order: 2; align-self: center; max-width: 340px; justify-self: start">
+        <span style="display: block; margin-bottom: 12px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: #1c1b18">why a waitlist?</span>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.85; color: #54524b; text-wrap: pretty">we'd love to let everyone in, but we're bootstrapped, and letting everyone in at once would slow things down for the teams already using buddy. we'd also rather get each new team set up properly and actually talk to you. so we're letting teams in every week. we'll reach out when it's your turn.</p>
+        <span style="display: block; margin-top: 16px; font-size: 12.5px; color: #97948a">nate &amp; vin</span>
+      </aside>
+      <div style="min-width: 0">
+      <sc-if value="{{ wlForm }}" hint-placeholder-val="{{ true }}">
+        <form sc-camel-on-submit="{{ wlSubmit }}" sc-camel-no-validate="noValidate" style="margin: 0">
+          <h1 style="margin: 0 0 12px; font-weight: 500; font-size: 30px; letter-spacing: -0.025em; text-align: center">give buddy a seat.</h1>
+          <p style="margin: 0 0 34px; font-size: 12.5px; line-height: 1.8; color: #97948a; text-align: center">tell us about your team. we're letting teams in a few at a time.</p>
+
+          <label style="display: block; margin: 18px 0 6px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #97948a; margin-top: 0">work email</label>
+          <input value="{{ wl.email }}" sc-camel-on-change="{{ wlOn_.email }}" type="email" sc-camel-max-length="254" sc-camel-auto-complete="email" placeholder="you@company.com" style="display: block; width: 100%; box-sizing: border-box; background: #fdfcf9; border: 1px solid #e6e3da; border-radius: 9px; padding: 11px 13px; font: inherit; font-size: 13px; color: #1c1b18; outline: none" style-focus="border-color: oklch(0.55 0.075 150 / 0.55)">
+
+          <label style="display: block; margin: 18px 0 6px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #97948a">team size</label>
+          <div style="position: relative">
+            <div sc-camel-on-click="{{ wlSizeToggle }}" style="display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; background: #fdfcf9; border: 1px solid {{ wlSizeLine }}; border-radius: 9px; padding: 11px 13px; font-size: 13px; color: {{ wlSizeC }}; cursor: pointer; transition: border-color .15s">
+              <span style="flex: 1">{{ wlSizeLabel }}</span>
+              <span style="font-size: 9px; color: #97948a; transform: {{ wlSizeCaret }}; transition: transform .15s">▾</span>
+            </div>
+            <sc-if value="{{ wlSizeOpen }}" hint-placeholder-val="{{ false }}">
+              <div sc-camel-on-click="{{ wlSizeToggle }}" style="position: fixed; inset: 0; z-index: 40"></div>
+              <div style="position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 41; background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 9px; padding: 4px; box-shadow: 0 1px 2px rgba(28,27,24,.05), 0 18px 40px -20px rgba(28,27,24,.3); animation: fsIn .15s cubic-bezier(.2,.7,.2,1) both">
+                <sc-for list="{{ wlSizes }}" as="o" hint-placeholder-count="5"><div sc-camel-on-click="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 6px; font-size: 13px; color: #1c1b18; cursor: pointer; background: {{ o.bg }}" style-hover="background: #f1efe8"><span style="flex: 1">{{ o.name }}</span><span style="font-size: 12px; color: oklch(0.55 0.075 150)">{{ o.tick }}</span></div></sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <label style="display: block; margin: 18px 0 6px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #97948a">what do you want buddy's help with?</label>
+          <textarea value="{{ wl.job }}" sc-camel-on-change="{{ wlOn_.job }}" sc-camel-max-length="400" rows="3" style="display: block; width: 100%; box-sizing: border-box; background: #fdfcf9; border: 1px solid #e6e3da; border-radius: 9px; padding: 11px 13px; font: inherit; font-size: 13px; color: #1c1b18; outline: none; resize: none; height: 88px; line-height: 1.55" style-focus="border-color: oklch(0.55 0.075 150 / 0.55)"></textarea>
+
+          <label style="display: block; margin: 18px 0 6px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #97948a">company or team name</label>
+          <input value="{{ wl.team }}" sc-camel-on-change="{{ wlOn_.team }}" sc-camel-max-length="120" sc-camel-auto-complete="organization" style="display: block; width: 100%; box-sizing: border-box; background: #fdfcf9; border: 1px solid #e6e3da; border-radius: 9px; padding: 11px 13px; font: inherit; font-size: 13px; color: #1c1b18; outline: none" style-focus="border-color: oklch(0.55 0.075 150 / 0.55)">
+
+          <button type="submit" style="display: flex; align-items: center; gap: 9px; width: fit-content; margin: 28px auto 0; font: inherit; font-size: 13px; border: 1px solid oklch(0.55 0.075 150); background: oklch(0.55 0.075 150); color: #fdfcf9; padding: 11px 24px; border-radius: 100px; cursor: {{ wlCursor }}; opacity: {{ wlBtnOp }}; box-shadow: 0 1px 2px rgba(28,27,24,.06), 0 8px 22px -12px oklch(0.55 0.075 150 / 0.55)" style-hover="background: #1c1b18; border-color: #1c1b18">request access</button>
+          <p role="alert" style="min-height: 18px; margin: 10px 0 0; font-size: 11.5px; color: oklch(0.58 0.10 28); text-align: center">{{ wlErr }}</p>
+        </form>
+      </sc-if>
+      <sc-if value="{{ wlDone }}" hint-placeholder-val="{{ false }}">
+        <section style="animation: fsIn .35s cubic-bezier(.2,.7,.2,1) both">
+          <h1 style="margin: 0 0 12px; font-weight: 500; font-size: 30px; letter-spacing: -0.025em; text-align: center">you're on the list.</h1>
+          <p style="margin: 0 0 34px; font-size: 12.5px; line-height: 1.8; color: #97948a; text-align: center; overflow-wrap: anywhere">we'll email <b style="color: #1c1b18; font-weight: 500">{{ wl.email }}</b> when a spot opens.</p>
+          <p style="margin: 0; font-size: 12.5px; text-align: center"><a href="/" style="cursor: pointer; text-decoration: underline; text-underline-offset: 2px">back to buddy</a></p>
+        </section>
+      </sc-if>
+      </div>
+    </main>
+
+    <div class="sx-pad" style="width: 100%; box-sizing: border-box; max-width: 1376px; margin: 0 auto; padding: 0 48px">
+      <footer style="border-top: 1px solid #e6e3da; padding: 22px 0 34px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 11px; color: #97948a">
+        <span>© 2026 buddy</span>
+        <span style="flex: 1"></span>
+        <a href="/about" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">about us</a>
+        <a href="/products/realtime" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">products</a>
+        <a href="/privacy" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">privacy</a>
+        <a href="/terms" style="cursor: pointer; color: #97948a" style-hover="color: #1c1b18">terms</a>
+        <a href="mailto:trybuddynow@gmail.com" style="color: #97948a" style-hover="color: #1c1b18">contact us</a>
+      </footer>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{}">
+class PartBase {
+  constructor(host) { this.host = host; this._cbs = []; }
+  get props() { return this.host.props || {}; }
+  setState(u, cb) { if (this.dead) return; const n = typeof u === "function" ? u(this.state, this.props) : u; if (n) this.state = Object.assign({}, this.state, n); if (cb) this._cbs.push(cb); this.host.forceUpdate(); }
+  forceUpdate() { if (!this.dead) this.host.forceUpdate(); }
+  flush() { if (!this._cbs.length) return; const c = this._cbs; this._cbs = []; c.forEach((f) => { try { f(); } catch (e) {} }); }
+}
+const RtPart = (() => {
+const G = "oklch(0.55 0.075 150)", GT = "oklch(0.45 0.07 150)";
+const TONE = [["#e6e3da", "#54524b"], ["oklch(0.66 0.085 75 / 0.2)", "oklch(0.45 0.08 70)"], ["#dcd9e6", "#4f4b63"]];
+const P = (name, t) => ({ name, bg: TONE[t][0], fg: TONE[t][1] });
+// lines: [who, text]. "saw" = something on the shared screen, "b" = buddy speaking. notes: [afterLine, text, who, what buddy does next]
+const SC = [
+  { word: "standup", chip: "a standup", title: "ops standup", screen: { head: "invoice 4471 · ledgerline", by: "priya", rows: [["billed to", "northloop"], ["seats", "50", 1], ["amount due", "$1,400"]] }, after: [["email", "ledgerline", "please reissue invoice 4471 at 42 seats."], ["slack", "priya", "ledgerline has the request. i'll bring you their reply."], ["slack", "sam", "you said reconcile after lunch. i'll check in at 3."]],
+    who: { s: P("sam", 0), p: P("priya", 2), d: P("dev", 1) },
+    lines: [["s", "the netsuite export is done. reconcile is next."], ["p", "one invoice is wrong. it's on my screen."], ["saw", "priya's screen. invoice 4471 from ledgerline, 50 seats."], ["p", "buddy, ask them to reissue this one at 42."],
+      ["b", "sent. i'll bring their reply to you in #ops."], ["s", "i'll start the reconcile after lunch."]],
+    notes: [[3, "reissue invoice 4471 at 42 seats", "buddy", "· sent, priya asked"], [4, "ledgerline's reply", "priya", "· goes to her in #ops"], [5, "reconcile after lunch", "sam", "· i'll check in at 3"]] },
+  { word: "design review", chip: "a design review", title: "homepage review", screen: { head: "homepage-v3.fig", by: "ana", rows: [["headline", "a digital teammate", 1], ["sub", "one teammate for the whole team"], ["button", "get started"]] },
+    after: [["slack", "ana", "the doc's headline is \"give buddy a seat.\" it's also a comment on homepage-v3."], ["slack", "dev", "ana is fixing the headline. v4 lands tomorrow and i'll send it to you."], ["slack", "sam", "the notes from the review are in #design."]],
+    who: { a: P("ana", 1), d: P("dev", 0), s: P("sam", 2) },
+    lines: [["a", "here's the new homepage."], ["saw", "ana's screen. homepage v3."], ["d", "that headline doesn't match the copy doc."], ["s", "buddy, what does the doc say?"],
+      ["b", "\"give buddy a seat.\" ana, i left it as a comment on your file."], ["a", "thanks. i'll have v4 tomorrow."]],
+    notes: [[2, "headline doesn't match the copy doc", "dev", "· i'll tell him when it's fixed"], [4, "fix the homepage headline", "ana", "· the comment is on her file"], [5, "homepage v4 by tomorrow", "ana", "· i'll check in at noon"]] },
+  { word: "study call", chip: "a study call", title: "econ 201 group", screen: { head: "econ 201 · group project", by: "maya", rows: [["sections", "intro · data · charts"], ["draft due", "friday, 5pm", 1], ["length", "8 pages"]] }, after: [["email", "jordan", "here are the sources for the data section."], ["email", "lee", "charts are yours, due wednesday. i'll check in tuesday."], ["email", "everyone", "the plan and the transcript. the draft is due friday at 5."]],
+    who: { m: P("maya", 0), j: P("jordan", 1), l: P("lee", 2) },
+    lines: [["m", "here's the assignment. who has the data section?"], ["saw", "the assignment on maya's screen. due friday at 5pm."], ["j", "i can take data if someone sends me the sources."], ["l", "i'll do the charts by wednesday."],
+      ["b", "written down. jordan, i'll send you the sources. the draft is due friday at 5."]],
+    notes: [[2, "data section", "jordan", "· i'll send him the sources"], [3, "charts by wednesday", "lee", "· i'll check in tuesday"], [4, "draft due friday, 5pm", "everyone", "· read off maya's screen"]] },
+];
+const TICK = 90, PER = 20;
+
+class Part extends PartBase {
+  state = { si: 0, wc: SC[0].word.length, phase: "play", n: 1, tc: 0, pin: false };
+
+  componentDidMount() {
+    this._still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (this._still) this.setState({ n: 99 });
+    else this._t = setInterval(() => this.tick(), TICK);
+    setTimeout(() => this.watch(), 60);
+  }
+  componentWillUnmount() { clearInterval(this._t); if (this._io) this._io.disconnect(); if (this._onScroll) window.removeEventListener("scroll", this._onScroll, true); }
+  tick() {
+    this.setState((s) => {
+      const sc = SC[s.si];
+      if (s.phase === "type") return s.wc < sc.word.length ? { wc: s.wc + 1 } : { phase: "play", n: 1, tc: 0 };
+      if (s.phase === "erase") return s.wc > 0 ? { wc: s.wc - 1 } : { si: (s.si + 1) % SC.length, phase: "type", n: 0, tc: 0 };
+      const tc = s.tc + 1;
+      if (tc < PER) return { tc };
+      if (s.n >= sc.lines.length + 5) return s.pin ? { n: 1, tc: 0 } : { phase: "erase", tc: 0 };
+      return { n: s.n + 1, tc: 0 };
+    });
+  }
+  watch() {
+    if (this._still) return;
+    const vh = window.innerHeight;
+    const show = (el) => { el.style.opacity = "1"; el.style.transform = "none"; };
+    const sweep = (all) => document.querySelectorAll("[data-rise]").forEach((el) => { if (all || el.getBoundingClientRect().top < window.innerHeight * 0.95) show(el); });
+    this._io = new IntersectionObserver((seen) => { seen.forEach((e) => { if (e.isIntersecting) { show(e.target); this._io.unobserve(e.target); } }); }, { threshold: 0.1 });
+    this._onScroll = () => sweep(false);
+    window.addEventListener("scroll", this._onScroll, { passive: true, capture: true });
+    window.addEventListener("beforeprint", () => sweep(true));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) sweep(true); });
+    setTimeout(() => { if (document.hidden) sweep(true); }, 1500);
+    document.querySelectorAll("[data-rise]").forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.92) return;
+      el.style.opacity = "0"; el.style.transform = "translateY(18px)";
+      el.style.transition = "opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)";
+      this._io.observe(el);
+    });
+  }
+
+  renderVals() {
+    const st = this.state, sc = SC[st.si];
+    const n = Math.min(st.n, sc.lines.length), last = n - 1;
+    const sawIdx = sc.lines.findIndex((l) => l[0] === "saw");
+    const ended = st.n > sc.lines.length;
+    const sent = sc.after.slice(0, Math.max(0, st.n - sc.lines.length));
+    const sharing = sawIdx >= 0 && last >= sawIdx;
+    let ci = last; while (ci >= 0 && sc.lines[ci][0] === "saw") ci--;
+    const cl = ci >= 0 ? sc.lines[ci] : null;
+    const speaker = cl && ci === last ? cl[0] : null;
+    const DARK = [["#b9b4d6", "#2b2840"], ["#e2c98f", "#3d2f0c"], ["#c9c5b8", "#2b2a26"]];
+    return {
+      word: sc.word.slice(0, this._still ? 99 : st.wc),
+      title: sc.title,
+      chips: SC.map((x, k) => ({ name: x.chip, color: k === st.si ? "#f7f6f1" : "oklch(0.36 0.05 150)", bg: k === st.si ? "#1c1b18" : "oklch(0.55 0.075 150 / 0.12)",
+        pick: () => this.setState({ si: k, wc: x.word.length, phase: "play", n: 1, tc: 0, pin: true }) })),
+      ended, after: sent.map((m) => ({ head: m[0] + " to " + m[1] + (m[3] ? " · needs a yes" : ""), headC: m[3] ? "oklch(0.47 0.09 70)" : "#97948a", text: m[2] })),
+      sharing, notSharing: !sharing,
+      screen: { head: sc.screen.head, by: sc.screen.by, rows: sc.screen.rows.map((r) => ({ k: r[0], v: r[1], bg: r[2] ? "oklch(0.55 0.075 150 / 0.1)" : "transparent" })) },
+      tiles: [...Object.keys(sc.who).map((k, i) => { const w = sc.who[k], on = speaker === k;
+        return { name: w.name, initial: w.name[0], bg: DARK[i % 3][0], fg: DARK[i % 3][1], radius: "50%", ring: on ? "#8fb8a0" : "transparent", bars: on ? 1 : 0, barC: "#8fb8a0" }; }),
+        { name: "buddy", initial: "b", bg: "#f7f6f1", fg: "#1c1b18", radius: "26%", ring: speaker === "b" ? "#8fb8a0" : "transparent", bars: speaker === "b" ? 1 : 0, barC: "#8fb8a0" }],
+      cap: cl ? { who: (cl[0] === "b" ? "buddy" : sc.who[cl[0]].name) + ":", text: cl[1], c: cl[0] === "b" ? "#a9d3ba" : "#e2c98f", op: ended ? 0 : 1 } : { who: "", text: "", c: "#fff", op: 0 },
+      log: sc.lines.slice(0, n).flatMap((l, i) => {
+        const out = [];
+        if (l[0] === "saw") out.push({ say: false, screen: true, note: false, text: sc.screen.by + " shared " + sc.screen.head + "." });
+        else out.push({ say: true, screen: false, note: false, who: (l[0] === "b" ? "buddy" : sc.who[l[0]].name) + ":", whoC: l[0] === "b" ? GT : "#54524b", text: l[1] });
+        return out;
+      }),
+    };
+  }
+}
+return Part;
+})();
+const PgPart = (() => {
+const G = "oklch(0.55 0.075 150)", GT = "oklch(0.45 0.07 150)";
+const TONE = [["#e6e3da", "#54524b"], ["oklch(0.66 0.085 75 / 0.2)", "oklch(0.45 0.08 70)"], ["#dcd9e6", "#4f4b63"]];
+const P = (initial, name, org, t) => ({ initial, name, org, bg: TONE[t][0], fg: TONE[t][1] });
+const BUDDY = { initial: "b", name: "buddy", org: "", bg: "oklch(0.55 0.075 150 / 0.14)", fg: GT };
+const SC = [
+  { word: "client", page: "halden pilot", parent: "northloop", addr: "buddy-halden-pilot@northloop.trybuddynow.com",
+    who: { n: P("n", "noah", "· northloop", 0), r: P("r", "rachel", "· halden health", 1), t: P("t", "tom", "· halden health", 2) },
+    files: ["seat-counts-q1.xlsx", "order-form-q1.pdf"],
+    msgs: [["r", "can we get the q1 seat counts before thursday?"], ["b", "on it. pulling them from the sheet you added."], ["n", "use 42 seats, not 50. the other 8 are on hold."], ["b", "done. 42 seats through march. the summary is in files.", "seat-summary.pdf"]] },
+  { word: "vendor", page: "booth print run", parent: "northloop", addr: "buddy-booth-print-run@northloop.trybuddynow.com",
+    who: { n: P("n", "noah", "· northloop", 0), m: P("m", "marco", "· printworks", 1) },
+    files: ["booth-flyer-v3.pdf"],
+    msgs: [["n", "we need 200 booth flyers by the 14th."], ["m", "can do the 14th if the art is final today."], ["b", "the art is final. i exported it print-ready, with bleed.", "flyer-print-ready.pdf"], ["m", "got it. sending the proof tomorrow."]] },
+  { word: "contractor", page: "site redesign", parent: "northloop", addr: "buddy-site-redesign@northloop.trybuddynow.com",
+    who: { a: P("a", "ana", "· freelance", 1), n: P("n", "noah", "· northloop", 0) },
+    files: ["homepage-comps.fig", "copy-doc.md"],
+    msgs: [["a", "new homepage comps are up."], ["b", "i checked them against the copy doc. two headlines don't match."], ["n", "go with the doc."], ["b", "ana, the two fixes are listed in files.", "headline-fixes.md"]] },
+  { word: "classmate", page: "econ 201 group", parent: "maya's buddy", addr: "buddy-econ-201-group@maya.trybuddynow.com",
+    who: { m: P("m", "maya", "", 0), j: P("j", "jordan", "", 1), l: P("l", "lee", "", 2) },
+    files: ["assignment.pdf", "sources.md"],
+    msgs: [["j", "who's doing the data section?"], ["b", "maya has the intro, lee has the charts. data is open. jordan, want it?"], ["j", "sure."], ["b", "added to the plan. the draft is due friday.", "group-plan.md"]] },
+];
+const TICK = 90, PER_MSG = 19;
+
+class Part extends PartBase {
+  state = { si: 0, wc: SC[0].word.length, phase: "play", n: 1, tc: 0, pin: false };
+
+  componentDidMount() {
+    this._still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (this._still) this.setState({ n: 99 });
+    else this._t = setInterval(() => this.tick(), TICK);
+    setTimeout(() => this.watch(), 60);
+  }
+  componentWillUnmount() { clearInterval(this._t); if (this._io) this._io.disconnect(); if (this._onScroll) window.removeEventListener("scroll", this._onScroll, true); }
+  tick() {
+    this.setState((s) => {
+      const sc = SC[s.si];
+      if (s.phase === "type") return s.wc < sc.word.length ? { wc: s.wc + 1 } : { phase: "play", n: 1, tc: 0 };
+      if (s.phase === "erase") return s.wc > 0 ? { wc: s.wc - 1 } : { si: (s.si + 1) % SC.length, phase: "type", n: 0, tc: 0 };
+      const tc = s.tc + 1;
+      if (tc < PER_MSG) return { tc };
+      if (s.n >= sc.msgs.length + 2) return s.pin ? { n: 1, tc: 0 } : { phase: "erase", tc: 0 };
+      return { n: s.n + 1, tc: 0 };
+    });
+  }
+  watch() {
+    if (this._still) return;
+    const vh = window.innerHeight;
+    this._io = new IntersectionObserver((seen) => {
+      seen.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = "1"; e.target.style.transform = "none"; this._io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    const show = (el) => { el.style.opacity = "1"; el.style.transform = "none"; };
+    const sweep = (all) => document.querySelectorAll("[data-rise]").forEach((el) => { if (all || el.getBoundingClientRect().top < window.innerHeight * 0.95) show(el); });
+    this._onScroll = () => sweep(false);
+    window.addEventListener("scroll", this._onScroll, { passive: true, capture: true });
+    window.addEventListener("beforeprint", () => sweep(true));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) sweep(true); });
+    setTimeout(() => { if (document.hidden) sweep(true); }, 1500);
+    document.querySelectorAll("[data-rise]").forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.92) return;
+      el.style.opacity = "0"; el.style.transform = "translateY(18px)";
+      el.style.transition = "opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)";
+      this._io.observe(el);
+    });
+  }
+
+  renderVals() {
+    const st = this.state, sc = SC[st.si];
+    const n = Math.min(st.n, sc.msgs.length);
+    const shown = sc.msgs.slice(0, n);
+    const next = sc.msgs[n];
+    return {
+      word: sc.word.slice(0, this._still ? 99 : st.wc),
+      sc: { page: sc.page, parent: sc.parent, addr: sc.addr },
+      chips: SC.map((x, k) => ({ name: "a " + x.word, color: k === st.si ? "#f7f6f1" : "oklch(0.36 0.05 150)", bg: k === st.si ? "#1c1b18" : "oklch(0.55 0.075 150 / 0.12)",
+        pick: () => this.setState({ si: k, wc: x.word.length, phase: "play", n: 1, tc: 0, pin: true }) })),
+      rail: ["chat", "files", "inbox"].map((name, k) => ({ name, c: k === 0 ? "#1c1b18" : "#97948a", rule: k === 0 ? G : "transparent" })),
+      msgs: shown.map((m) => {
+        const b = m[0] === "b", w = b ? BUDDY : sc.who[m[0]];
+        return { initial: w.initial, name: w.name, org: w.org, bg: w.bg, fg: w.fg, text: m[1], hasFile: !!m[2], file: m[2] || "",
+          dir: b ? "row" : "row-reverse", align: b ? "flex-start" : "flex-end", nameC: b ? GT : "#1c1b18",
+          bub: b ? "oklch(0.55 0.075 150 / 0.08)" : "#f1efe8", line: b ? "oklch(0.55 0.075 150 / 0.3)" : "#e6e3da", radius: b ? "3px 10px 10px 10px" : "10px 3px 10px 10px" };
+      }),
+      typingOp: st.phase === "play" && next && next[0] === "b" && st.tc > 6 ? 1 : 0,
+      people: Object.values(sc.who),
+      files: [...sc.files.map((name) => ({ name, line: "#e6e3da" })), ...shown.filter((m) => m[2]).map((m) => ({ name: m[2], line: "oklch(0.55 0.075 150 / 0.45)" }))],
+    };
+  }
+}
+return Part;
+})();
+const BbPart = (() => {
+const GT = "oklch(0.45 0.07 150)";
+const PPL = { dev: ["d", "#e6e3da", "#54524b"], priya: ["p", "#dcd9e6", "#4f4b63"], rachel: ["r", "oklch(0.66 0.085 75 / 0.2)", "oklch(0.45 0.08 70)"], tom: ["t", "#e6e3da", "#54524b"],
+  marco: ["m", "oklch(0.66 0.085 75 / 0.2)", "oklch(0.45 0.08 70)"], sofia: ["s", "oklch(0.66 0.085 75 / 0.2)", "oklch(0.45 0.08 70)"], lin: ["l", "#e6e3da", "#54524b"],
+  maya: ["m", "#dcd9e6", "#4f4b63"], lee: ["l", "#e6e3da", "#54524b"], jordan: ["j", "oklch(0.66 0.085 75 / 0.2)", "oklch(0.45 0.08 70)"], ana: ["a", "#e6e3da", "#54524b"] };
+// steps: [where, who, text]. L / R = inside that team, M = between the two buddies ("l" or "r" speaks).
+const SC = [
+  { word: "your client's.", right: "halden health", rShort: "halden", lOwner: "dev", rOwner: "rachel", lPeople: ["dev", "priya"], rPeople: ["rachel", "tom"],
+    steps: [["M", "l", "we need the q1 order form back, for 42 seats."], ["M", "r", "rachel has the form. our records say 50 seats."], ["L", "buddy", "halden has 50 seats on file. is 42 right?"], ["L", "dev", "42. the other 8 are on hold."],
+      ["M", "l", "42 is right. 8 are on hold."], ["R", "buddy", "northloop confirms 42 seats. the form is ready for you to sign."], ["R", "rachel", "signed. send it back."], ["M", "r", "rachel signed it. the form is attached."]] },
+  { word: "the next department's.", left: "sales", right: "finance", rShort: "finance", lOwner: "tom", rOwner: "priya", lPeople: ["tom", "dev"], rPeople: ["priya", "lin"],
+    steps: [["M", "l", "sales needs the q4 commission numbers by friday."], ["M", "r", "finance has them. two reps are missing start dates."], ["L", "buddy", "finance needs start dates for two reps. ok to send them?"], ["L", "tom", "yes, send them."],
+      ["M", "l", "start dates attached."], ["R", "buddy", "sales sent the start dates. ok to release the q4 numbers?"], ["R", "priya", "release them."], ["M", "r", "released. the sheet is attached."]] },
+  { word: "your classmate's.", left: "econ 201 group", right: "stats 210 group", rShort: "stats 210", lOwner: "maya", rOwner: "jordan", lPeople: ["maya", "lee"], rPeople: ["jordan", "ana"],
+    steps: [["M", "l", "can we use your survey data for our econ project?"], ["M", "r", "yes, if you credit our group. it has 212 responses."], ["L", "buddy", "they'll share the survey data if we credit them. ok?"], ["L", "maya", "yes, credit them."],
+      ["M", "l", "agreed. we'll credit your group."], ["R", "buddy", "econ 201 agreed to credit us. ok to send the data?"], ["R", "jordan", "send it."], ["M", "r", "sent. the file is attached."]] },
+  { word: "your vendor's.", right: "printworks", rShort: "printworks", lOwner: "dev", rOwner: "marco", lPeople: ["dev", "priya"], rPeople: ["marco", "lin"],
+    steps: [["M", "l", "we need 200 booth flyers by the 14th. what's the price?"], ["M", "r", "$640 for 200, delivered on the 13th."], ["L", "buddy", "printworks quotes $640 for 200 flyers. ok to order?"], ["L", "dev", "yes, order them."],
+      ["M", "l", "approved. please go ahead."], ["R", "buddy", "northloop approved 200 flyers for the 13th. can we commit?"], ["R", "marco", "yes."], ["M", "r", "confirmed. the invoice is attached."]] },
+  { word: "your accountant's.", right: "ledgerline", rShort: "ledgerline", lOwner: "priya", rOwner: "sofia", lPeople: ["priya", "dev"], rPeople: ["sofia", "lin"],
+    steps: [["M", "l", "invoice 4471 bills 50 seats. the contract says 42."], ["M", "r", "you're right. i can reissue it at 42."], ["R", "buddy", "northloop's invoice 4471 should be 42 seats. reissue it?"], ["R", "sofia", "yes, reissue."],
+      ["M", "r", "reissued. the new invoice is attached."], ["L", "buddy", "ledgerline reissued 4471 at 42 seats. ok to pay?"], ["L", "priya", "pay it."], ["M", "l", "paid. thank you."]] },
+];
+const TICK = 90, PER = 22, HOLD = 3;
+const poss = (n) => n + (/s$/.test(n) ? "'" : "'s");
+
+class Part extends PartBase {
+  state = { si: 0, wc: SC[0].word.length, phase: "play", n: 0, tc: 0 };
+  componentDidMount() {
+    this._still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (this._still) this.setState({ n: 99 });
+    else this._t = setInterval(() => this.tick(), TICK);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+  tick() {
+    this.setState((s) => {
+      const sc = SC[s.si], total = sc.steps.length + 2;
+      if (s.phase === "type") return s.wc < sc.word.length ? { wc: s.wc + 1 } : { phase: "play", n: 0, tc: 0 };
+      if (s.phase === "erase") return s.wc > 0 ? { wc: s.wc - 1 } : { si: (s.si + 1) % SC.length, phase: "type", n: 0, tc: 0 };
+      const tc = s.tc + 1;
+      if (tc < (s.n < 2 ? 9 : PER)) return { tc };
+      if (s.n >= total + HOLD) return { phase: "erase", tc: 0 };
+      return { n: s.n + 1, tc: 0 };
+    });
+  }
+
+  renderVals() {
+    const st = this.state, sc = SC[st.si];
+    const all = [["L", "allow"], ["R", "allow"], ...sc.steps];
+    const n = Math.min(st.n, all.length);
+    const shown = all.slice(0, n), next = all[n];
+    const ppl = (list) => list.map((k) => ({ name: k, initial: PPL[k][0], bg: PPL[k][1], fg: PPL[k][2] }));
+    const side = (key, team, order, owner, people) => {
+      const allowed = shown.some((x) => x[0] === key && x[1] === "allow");
+      return { team, order, people: ppl(people),
+        allow: allowed ? "✓ " + owner + " allowed this" : "waiting for " + owner + " to allow it", allowC: allowed ? GT : "#97948a",
+        checks: shown.filter((x) => x[0] === key && x[1] !== "allow").map((x) => ({ who: x[1] === "buddy" ? "their buddy asks " + owner : x[1], whoC: x[1] === "buddy" ? GT : "#97948a", text: x[2] })) };
+    };
+    const asking = next && next[0] !== "M" && next[1] === "buddy";
+    return {
+      word: sc.word.slice(0, this._still ? 99 : st.wc),
+      rShort: sc.rShort,
+      lShort: sc.left || "northloop", lPoss: poss(sc.left || "northloop"), rPoss: poss(sc.rShort),
+      sides: [side("L", sc.left || "northloop", 1, sc.lOwner, sc.lPeople), side("R", sc.right, 3, sc.rOwner, sc.rPeople)],
+      thread: shown.filter((x) => x[0] === "M").map((x) => { const l = x[1] === "l";
+        return { text: x[2], align: l ? "flex-start" : "flex-end", radius: l ? "4px 11px 11px 11px" : "11px 4px 11px 11px", bg: l ? "#1c1b18" : "#f1efe8", fg: l ? "#f7f6f1" : "#1c1b18", line: l ? "#1c1b18" : "#e6e3da" }; }),
+      wait: asking ? (next[0] === "L" ? poss(sc.left || "northloop") + " buddy is checking with " + sc.lOwner : poss(sc.rShort) + " buddy is checking with " + sc.rOwner) : "",
+      waitOp: asking ? 1 : 0,
+    };
+  }
+}
+return Part;
+})();
+const PARTS = { rt: RtPart, pg: PgPart, bb: BbPart };
+
+const VIEWS = { "/about": "ab", "/products/realtime": "rt", "/products/pages": "pg", "/products/network": "bb", "/waitlist": "wl" };
+const TITLES = { ab: "buddy: about us", rt: "buddy: realtime", pg: "buddy: pages", bb: "buddy: network", wl: "buddy: request access" };
+const KEY = VIEWS[location.pathname.replace(/\/+$/, "")] || null;
+if (!KEY) location.replace("/");
+const SIZES = ["just me", "2-5", "6-15", "16-50", "51+"];
+const BLANK = { email: "", size: "", job: "", team: "" };
+
+class Component extends DCLogic {
+  state = { wl: BLANK, wlDone: false, wlErr: "", wlBusy: false, wlSizeOpen: false };
+  part() { if (this._part === undefined) this._part = PARTS[KEY] ? new PARTS[KEY](this) : null; return this._part; }
+  componentDidMount() { if (TITLES[KEY]) document.title = TITLES[KEY]; const p = this.part(); if (p) { if (p.componentDidMount) p.componentDidMount(); p.flush(); } }
+  componentDidUpdate() { const p = this._part; if (p) { p.flush(); if (p.componentDidUpdate) p.componentDidUpdate(); } }
+  componentWillUnmount() { const p = this._part; if (p) { try { if (p.componentWillUnmount) p.componentWillUnmount(); } catch (e) {} p.dead = true; } }
+  setWl(k, v) { this.setState((s) => ({ wl: Object.assign({}, s.wl, { [k]: v }), wlErr: "" })); }
+  // Sends the form to /api/waitlist, which vercel.json passes to the app's POST /waitlist.
+  submit(wl) {
+    const body = { email: wl.email.trim(), team_size: wl.size, first_job: wl.job.trim(), team_name: wl.team.trim() };
+    this.setState({ wlBusy: true, wlErr: "" });
+    fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) })
+      .then(async (r) => {
+        if (r.status === 204) {
+          this.setState({ wlBusy: false, wlDone: true });
+          window.scrollTo(0, 0);
+          // Last, so analytics failing can't undo the receipt shown above.
+          if (window.posthog) window.posthog.capture("waitlist_submitted");
+          return;
+        }
+        const answer = await r.json().catch(() => ({}));
+        this.setState({ wlBusy: false, wlErr: r.status === 400 && answer.message ? answer.message : "couldn't take that just now. try again." });
+      }, () => this.setState({ wlBusy: false, wlErr: "couldn't reach buddy. check your connection." }));
+  }
+  renderVals() {
+    const st = this.state, p = this.part(), wl = st.wl;
+    const out = Object.assign({}, p ? p.renderVals() : {});
+    out.sxOn = !!KEY && KEY !== "wl"; out.sxAbout = KEY === "ab"; out.sxRt = KEY === "rt"; out.sxPg = KEY === "pg"; out.sxBb = KEY === "bb";
+    out.sxAboutC = KEY === "ab" ? "#1c1b18" : "#97948a"; out.sxProductsC = KEY === "ab" ? "#97948a" : "#1c1b18";
+    out.sxLabel = KEY === "ab" ? "about us" : "products";
+    out.sxSide = KEY === "ab"
+      ? [{ n: "01", name: "the human touch", soon: "", color: "#1c1b18", weight: 500, href: "#" }]
+      : [["rt", "realtime", ""], ["pg", "pages", "(coming soon)"], ["bb", "network", "(coming soon)"]].map(([k, name, soon], i) => ({ n: "0" + (i + 1), name, soon, color: KEY === k ? "#1c1b18" : "#54524b", weight: KEY === k ? 500 : 400, href: "/products/" + name }));
+    out.wlOn = KEY === "wl"; out.wlForm = !st.wlDone; out.wlDone = !!st.wlDone; out.wl = wl; out.wlErr = st.wlErr;
+    out.wlSizeC = wl.size ? "#1c1b18" : "#97948a"; out.wlSizeLabel = wl.size || "select a size";
+    out.wlSizeOpen = !!st.wlSizeOpen; out.wlSizeLine = st.wlSizeOpen ? "oklch(0.55 0.075 150 / 0.55)" : "#e6e3da"; out.wlSizeCaret = st.wlSizeOpen ? "rotate(180deg)" : "none";
+    out.wlSizeToggle = () => this.setState({ wlSizeOpen: !st.wlSizeOpen });
+    out.wlSizes = SIZES.map((name) => ({ name, tick: wl.size === name ? "✓" : "", bg: wl.size === name ? "#f7f6f1" : "transparent", pick: () => { this.setWl("size", name); this.setState({ wlSizeOpen: false }); } }));
+    out.wlBtnOp = st.wlBusy ? 0.55 : 1; out.wlCursor = st.wlBusy ? "progress" : "pointer";
+    out.wlOn_ = {}; ["email", "size", "job", "team"].forEach((k) => { out.wlOn_[k] = (e) => this.setWl(k, e.target.value); });
+    out.wlSubmit = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (st.wlBusy) return;
+      const miss = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(wl.email.trim()) ? "enter your work email." : !wl.size ? "pick a team size." : !wl.job.trim() ? "tell us what you want buddy's help with." : !wl.team.trim() ? "add your company or team name." : "";
+      if (miss) return this.setState({ wlErr: miss });
+      this.submit(wl);
+    };
+    return out;
+  }
+}
+</script>
+
+
+</body></html>

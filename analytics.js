@@ -6,3 +6,10 @@
     autocapture: false,
     disable_session_recording: true
   });
+
+// Carry the landing's utm tags to the waitlist page in its own URL; nothing is stored.
+// On click, since the page's links are rendered after load.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest('a[href^="/waitlist"]');
+  if (link && location.search) link.href = "/waitlist" + location.search;
+}, true);

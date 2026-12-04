@@ -1,7 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/waitlist",
+      "destination": "https://app.trybuddynow.com/waitlist"
+    },
+    {
+      "source": "/(about|waitlist|products/realtime|products/pages|products/network)",
+      "destination": "/site.html"
+    }
+  ],
   "redirects": [
+    {
+      "source": "/products",
+      "destination": "/products/realtime",
+      "permanent": false
+    },
     {
       "source": "/x",
       "destination": "/?utm_source=x&utm_medium=social&utm_campaign=launch",
