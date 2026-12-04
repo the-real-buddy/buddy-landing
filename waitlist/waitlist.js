@@ -1,7 +1,7 @@
 /* The request-access form. It posts the four fields to /api/waitlist, which
    vercel.json rewrites to the app's public POST /waitlist, so the browser
    only ever talks to this origin. No cookies or tokens go with it, nothing
-   is stored in the browser, and nothing is logged. Only a 204 is a receipt:
+   is stored persistently in the browser. Only a 204 is a receipt:
    every other answer, and no answer, leaves the form as it was to try again. */
 (() => {
   const ENDPOINT = "/api/waitlist";
@@ -114,6 +114,12 @@
     if (status === 204) {
       busy(false);
       showReceived(body.email);
+      // Analytics must never turn an accepted request into a form error.
+      try {
+        window.posthog?.capture('waitlist_submitted');
+      } catch {
+        // The receipt remains valid if analytics is blocked or fails.
+      }
       return;
     }
     busy(false);

@@ -36,8 +36,11 @@ deployed**: check core's own status before pointing people here.
 6. Coworkers never come through this page: they join only by an invite the
    team sends to their email, scoped to that one team.
 
-Nothing on this page signs anyone up, redirects them into the app, or
-stores anything in the browser.
+Nothing on this page signs anyone up or redirects them into the app.
+PostHog uses memory-only persistence, with autocapture and replay disabled.
+After a confirmed 204 response, it captures `waitlist_submitted` without any
+form-field properties. Analytics failures never block the receipt.
+No cookies, localStorage or sessionStorage are used by this integration.
 
 ### The backend contract
 
