@@ -8,7 +8,7 @@
     },
     {
       "source": "/(about|waitlist|products/realtime|products/pages|products/network)",
-      "destination": "/site.html"
+      "destination": "/site"
     }
   ],
   "redirects": [
