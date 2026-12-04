@@ -453,6 +453,7 @@
   .fs-trt { display: none !important; }
   @media (max-width: 760px) { .fs-trl { display: none !important; } .fs-trt { display: block !important; } }
   @media (max-width: 760px) { .fs-mcnotes { padding: 10px 14px 12px !important; } .fs-mcap { height: auto !important; } .fs-mcnotes { flex: none !important; } .fs-mcrows { flex: none !important; max-height: 62px; } }
+  @media (max-width: 760px) { .fs-herobox { aspect-ratio: 9 / 16 !important; max-height: 82svh; } }
   html.fs-seated .fs-seat { border-color: oklch(0.55 0.075 150 / 0.5) !important; border-style: solid !important; }
   html.fs-seated .fs-seatb { transform: none !important; opacity: 1 !important; }
   html.fs-seated .fs-seatl0 { opacity: 0 !important; } html.fs-seated .fs-seatl1 { opacity: 1 !important; }
@@ -481,7 +482,7 @@
       <p style="margin: 0 0 26px; max-width: 580px; font-size: 13.5px; line-height: 1.75; color: #54524b; text-wrap: pretty">buddy is the teammate your whole team shares. talk to it on calls, in slack or by email, and it does the work on its own computer.</p>
       <a href="https://app.trybuddynow.com/app/" style="display: inline-flex; align-items: center; gap: 9px; font-size: 13px; border: 1px solid oklch(0.55 0.075 150); background: oklch(0.55 0.075 150); color: #fdfcf9; padding: 11px 24px; border-radius: 100px; box-shadow: 0 1px 2px rgba(28,27,24,.06), 0 8px 22px -12px oklch(0.55 0.075 150 / 0.55)" style-hover="background: #1c1b18; border-color: #1c1b18; color: #fdfcf9"><span style="font-size: 9px">▶</span>get started</a>
 
-      <div style="position: relative; width: 100%; max-width: 1280px; box-sizing: border-box; flex-shrink: 0; margin-top: 50px; aspect-ratio: 16 / 9; border: 1px solid #e6e3da; border-radius: 12px; overflow: hidden; background: #1c1b18; box-shadow: 0 1px 2px rgba(28,27,24,.04), 0 30px 70px -44px rgba(28,27,24,.35)">
+      <div class="fs-herobox" style="position: relative; width: 100%; max-width: 1280px; box-sizing: border-box; flex-shrink: 0; margin-top: 50px; aspect-ratio: 16 / 9; border: 1px solid #e6e3da; border-radius: 12px; overflow: hidden; background: #1c1b18; box-shadow: 0 1px 2px rgba(28,27,24,.04), 0 30px 70px -44px rgba(28,27,24,.35)">
         <div data-hero="launch-video" style="position: absolute; inset: 0; z-index: 5; pointer-events: none"></div>
         <div data-hero-ph="1" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
           <img alt="" src="shots/launch-video.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; inset: 0; background: linear-gradient(rgba(28,27,24,.10), rgba(28,27,24,.32))"></span><span style="position: relative; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #1c1b18; background: #fdfcf9; border: 1px solid #c4c1b6; border-radius: 100px; padding: 13px 24px; box-shadow: 0 10px 28px -12px rgba(28,27,24,.55); cursor: pointer"><span style="color: oklch(0.55 0.075 150); font-size: 12px">▶</span>play video</span>
@@ -1307,7 +1308,10 @@ class Component extends DCLogic {
     const v = document.createElement("video");
     v.preload = "auto"; v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); v.loop = true;
     v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
-    v.poster = "shots/launch-video.jpg";
+    const mq = window.matchMedia ? window.matchMedia("(max-width: 760px)") : { matches: false };
+    const pick = () => mq.matches ? "shots/launch-video-mobile" : "shots/launch-video";
+    let cur = pick();
+    v.poster = cur + ".jpg";
     v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c1b18;display:block;cursor:pointer";
     const fmt = (x) => { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
     const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
@@ -1355,7 +1359,9 @@ class Component extends DCLogic {
       else if (preview && !reduce && v.paused && slot.contains(v)) go();
     }), { threshold: [0, 0.25, 0.5, 0.75, 1] });
     this._heroIo.observe(slot);
-    v.src = "shots/launch-video.mp4";
+    v.src = cur + ".mp4";
+    const swap = () => { const nx = pick(); if (nx === cur || !preview) return; cur = nx; v.poster = cur + ".jpg"; v.src = cur + ".mp4"; fill.style.width = "0%"; v.addEventListener("loadeddata", () => { if (inView && !reduce && !document.hidden) go(); }, { once: true }); };
+    if (mq.addEventListener) mq.addEventListener("change", swap);
   }
   componentDidUpdate() { if (this.props.realCaptures && !this._shots) this.loadShots(); }
   loadShots() {
