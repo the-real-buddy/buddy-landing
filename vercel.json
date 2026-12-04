@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/waitlist",
+      "destination": "https://app.trybuddynow.com/waitlist"
+    }
+  ],
   "redirects": [
     {
       "source": "/x",
