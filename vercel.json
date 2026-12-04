@@ -1,4 +1,41 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/x",
+      "destination": "/?utm_source=x&utm_medium=social&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/?utm_source=youtube&utm_medium=video&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/ph",
+      "destination": "/?utm_source=producthunt&utm_medium=launch&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/r",
+      "destination": "/?utm_source=reddit&utm_medium=post&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/li",
+      "destination": "/?utm_source=linkedin&utm_medium=social&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/hn",
+      "destination": "/?utm_source=hackernews&utm_medium=post&utm_campaign=launch",
+      "permanent": false
+    }
+  ]
 }
