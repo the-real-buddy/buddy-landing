@@ -19,6 +19,8 @@ form.addEventListener("submit", async (event) => {
       document.getElementById("done-email").textContent = body.email;
       form.hidden = true;
       document.getElementById("done").hidden = false;
+      // Last, so analytics failing can't undo the receipt shown above.
+      window.posthog?.capture("waitlist_submitted");
       return;
     }
     const answer = await response.json().catch(() => ({}));
