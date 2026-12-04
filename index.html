@@ -1327,7 +1327,7 @@ class Component extends DCLogic {
     const hideBig = () => { big.style.display = "none"; };
     const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => { if (preview) { pill.style.display = "none"; showBig("press play"); } }); };
     const withSound = () => {
-      if (preview) { preview = false; v.loop = false; v.muted = false; v.controls = true; pill.style.display = "none"; bar.style.display = "none"; v.style.cursor = "auto"; }
+      if (preview) { preview = false; v.currentTime = 0; v.loop = false; v.muted = false; v.controls = true; pill.style.display = "none"; bar.style.display = "none"; v.style.cursor = "auto"; }
       v.muted = false; hideBig(); const p = v.play(); if (p && p.catch) p.catch(() => {});
     };
     pill.addEventListener("click", (e) => { e.stopPropagation(); withSound(); });
