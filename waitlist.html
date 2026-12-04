@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buddy: request access</title>
+<meta name="description" content="buddy is in research preview. tell us about your team and the first job you'd hand buddy.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/buddy-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="/waitlist.css" rel="stylesheet">
+</head>
+<body>
+<header class="bar">
+  <div>
+    <a class="mark" href="/"><span class="glyph">b<i></i></span><span class="word">buddy</span><span class="preview">research preview</span></a>
+    <a class="signin" href="https://app.trybuddynow.com/app/">sign in</a>
+  </div>
+</header>
+
+<main>
+  <form id="form" method="post">
+    <h1>give buddy a seat.</h1>
+    <p class="lede">tell us about your team. we're letting teams in a few at a time.</p>
+
+    <label for="email">work email</label>
+    <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@company.com">
+
+    <label for="team_size">team size</label>
+    <select id="team_size" name="team_size" required>
+      <option value="">select a size</option>
+      <option>just me</option>
+      <option>2-5</option>
+      <option>6-15</option>
+      <option>16-50</option>
+      <option>51+</option>
+    </select>
+
+    <label for="first_job">what do you want buddy's help with?</label>
+    <textarea id="first_job" name="first_job" required maxlength="400" rows="3"></textarea>
+
+    <label for="team_name">company or team name</label>
+    <input id="team_name" name="team_name" required maxlength="120" autocomplete="organization">
+
+    <button type="submit">request access</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+
+  <section id="done" hidden>
+    <h1>you're on the list.</h1>
+    <p class="lede">we'll email <b id="done-email"></b> when a spot opens.</p>
+    <p class="lede"><a href="/">back to buddy</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 buddy</span>
+  <span class="grow"></span>
+  <a href="/privacy">privacy</a>
+  <a href="/terms">terms</a>
+  <a href="mailto:trybuddynow@gmail.com">contact us</a>
+</footer>
+
+<script src="/waitlist.js"></script>
+</body>
+</html>
