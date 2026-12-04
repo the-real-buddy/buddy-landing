@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buddy: privacy policy</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/buddy-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #f7f6f1; color: #1c1b18; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .bar { position: sticky; top: 0; z-index: 50; background: color-mix(in oklch, #f7f6f1 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid #e6e3da; }
+  .bar div, .wrap, .foot { max-width: 1060px; margin: 0 auto; padding-left: 48px; padding-right: 48px; box-sizing: border-box; }
+  .bar div { padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; gap: 18px; }
+  .home { display: flex; gap: 10px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #97948a; }
+  .tab { font-size: 11.5px; color: #97948a; } .tab:hover, .tab.on { color: #1c1b18; }
+  .wrap { padding-top: 72px; padding-bottom: 40px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 64px; align-items: start; }
+  nav { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 9px; }
+  nav b { font-weight: 400; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #97948a; margin-bottom: 4px; }
+  nav a { display: grid; grid-template-columns: 22px 1fr; font-size: 11.5px; line-height: 1.5; color: #54524b; } nav a:hover { color: #1c1b18; }
+  nav a span, h2 span { color: #97948a; font-variant-numeric: tabular-nums; }
+  article { max-width: 640px; }
+  .kicker { display: block; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: oklch(0.55 0.075 150); margin-bottom: 14px; }
+  h1 { margin: 0 0 12px; font-weight: 500; font-size: 34px; letter-spacing: -0.025em; line-height: 1.1; }
+  .dates { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: #97948a; margin-bottom: 20px; }
+  .intro { margin: 0 0 44px; font-size: 13px; line-height: 1.8; color: #54524b; }
+  section { padding: 28px 0; border-top: 1px solid #e6e3da; scroll-margin-top: 80px; }
+  h2 { margin: 0 0 12px; display: flex; gap: 12px; align-items: baseline; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+  h2 span { font-size: 11px; }
+  p, li { font-size: 12.5px; line-height: 1.8; color: #54524b; } p { margin: 0 0 10px; }
+  ul { margin: 4px 0 0; padding: 0; list-style: none; } li { display: grid; grid-template-columns: 16px 1fr; line-height: 1.7; margin-bottom: 6px; } li::before { content: "·"; color: #97948a; }
+  .mail { color: oklch(0.55 0.075 150); }
+  .foot { border-top: 1px solid #e6e3da; padding-top: 22px; padding-bottom: calc(34px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 11px; color: #97948a; }
+  .foot a:hover { color: #1c1b18; } .foot .sp { flex: 1; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; } nav { position: static; } .bar div, .wrap, .foot { padding-left: 22px; padding-right: 22px; } }
+</style>
+</head>
+<body>
+<div class="bar"><div>
+  <a class="home" href="/"><span>←</span><span>buddy</span></a>
+  <span style="flex: 1"></span>
+  <a class="tab on" href="/privacy">privacy</a>
+  <a class="tab" href="/terms">terms</a>
+</div></div>
+<div class="wrap">
+  <nav>
+    <b>contents</b>
+      <a href="#lg-0"><span>01</span>what we collect</a>
+      <a href="#lg-1"><span>02</span>how we use it</a>
+      <a href="#lg-2"><span>03</span>what buddy remembers</a>
+      <a href="#lg-3"><span>04</span>connected apps</a>
+      <a href="#lg-4"><span>05</span>who we share it with</a>
+      <a href="#lg-5"><span>06</span>retention and deletion</a>
+      <a href="#lg-6"><span>07</span>security</a>
+      <a href="#lg-7"><span>08</span>your rights</a>
+      <a href="#lg-8"><span>09</span>changes</a>
+  </nav>
+  <article>
+    <span class="kicker">legal</span>
+    <h1>privacy policy</h1>
+    <div class="dates"><span>last updated October 16, 2026</span><span>·</span><span>effective October 16, 2026</span></div>
+    <p class="intro">this policy explains what Buddy Intelligence LLC (&quot;buddy&quot;, &quot;we&quot;) collects when you use buddy, why, and the choices you have. buddy works on a computer on your behalf, so we are specific about what that computer sees and keeps.</p>
+    <section id="lg-0">
+      <h2><span>01</span>what we collect</h2>
+      <p>we collect what you give us and what buddy needs to do the work you assign.</p><ul><li>account details: name, email, billing details, which are handled by Stripe. we never see or store full card numbers</li><li>workspace content: files, projects, memory, plans and transcripts you or buddy create</li><li>computer session data: screen frames, actions and logs from buddy's computer, kept for 30 days</li><li>connected app data: only what an app you turn on returns to buddy during a session</li><li>usage data: working hours, computer hours, storage and device information</li></ul>
+    </section>
+    <section id="lg-1">
+      <h2><span>02</span>how we use it</h2>
+      <p>to run buddy for you, bill you for working time, keep the service secure, and improve it. we do not sell your data, and we do not use your workspace content to train our own models. content buddy sends to our model provider, OpenAI, is processed under OpenAI's API terms. the buddy app uses cookies and similar technologies to keep you signed in and, through PostHog, to understand how it's used. this website does not. we do not currently respond to browser do not track signals, since there is no common standard for them.</p>
+    </section>
+    <section id="lg-2">
+      <h2><span>03</span>what buddy remembers</h2>
+      <p>memory, procedures and notes are stored in your workspace. anyone on your team can read, edit or delete them from settings. deleting an item removes it from buddy's working memory within 24 hours.</p>
+    </section>
+    <section id="lg-3">
+      <h2><span>04</span>connected apps</h2>
+      <p>when you connect an app, you authorize buddy to act in it within the scopes you grant. sends, posts and payments wait for your approval. you can disconnect an app at any time in settings; data already saved to your workspace stays until you delete it, and buddy stops fetching new data immediately.</p>
+    </section>
+    <section id="lg-4">
+      <h2><span>05</span>who we share it with</h2>
+      <p>we share data only with providers that help us run buddy, under contract, and when the law requires it.</p><ul><li>Amazon Web Services (cloud hosting)</li><li>Supabase (database, file storage and sign-in)</li><li>E2B (buddy's cloud computers)</li><li>OpenAI (AI models)</li><li>Exa (web search)</li><li>Composio (connected apps)</li><li>Stripe (payments)</li><li>Postmark (account email)</li><li>Vercel (website hosting)</li><li>PostHog (analytics and support)</li></ul>
+    </section>
+    <section id="lg-5">
+      <h2><span>06</span>retention and deletion</h2>
+      <p>we keep workspace content while your account is active. computer session evidence clears after 30 days. you can delete your workspace at any time; deletion completes within 30 days, except where we must keep records by law.</p>
+    </section>
+    <section id="lg-6">
+      <h2><span>07</span>security</h2>
+      <p>each teammate gets its own computer, never shared. secrets are not stored on the machine. every action replays from the log. data is encrypted in transit and at rest, and access to production systems is limited to the people who need it. if a breach affects your data, we will notify you without undue delay, and within 72 hours where the law requires it.</p>
+    </section>
+    <section id="lg-7">
+      <h2><span>08</span>your rights</h2>
+      <p>depending on where you live, you may have the right to access, correct, export, delete or restrict use of your data, and to object to processing. write to us to exercise them.</p>
+    </section>
+    <section id="lg-8">
+      <h2><span>09</span>changes</h2>
+      <p>if we change this policy in a way that matters, we will tell you by email or in the app at least 30 days before it takes effect.</p>
+    </section>
+    <section>
+      <h2>questions</h2>
+      <p>write to <a class="mail" href="mailto:trybuddynow@gmail.com">trybuddynow@gmail.com</a>.</p>
+    </section>
+  </article>
+</div>
+<footer class="foot">
+  <span>© 2026 Buddy Intelligence LLC</span>
+  <span class="sp"></span>
+  <a href="/privacy">privacy</a>
+  <a href="/terms">terms</a>
+  <a href="mailto:trybuddynow@gmail.com">contact us</a>
+</footer>
+</body>
+</html>
