@@ -8,6 +8,8 @@
   });
 
 // Carry the landing's utm tags to the waitlist page in its own URL; nothing is stored.
-if (location.search) {
-  for (const link of document.querySelectorAll('a[href="/waitlist"]')) link.href = "/waitlist" + location.search;
-}
+// On click, since the page's links are rendered after load.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest('a[href^="/waitlist"]');
+  if (link && location.search) link.href = "/waitlist" + location.search;
+}, true);
