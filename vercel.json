@@ -30,6 +30,11 @@
       "source": "/li",
       "destination": "/?utm_source=linkedin&utm_medium=social&utm_campaign=launch",
       "permanent": false
+    },
+    {
+      "source": "/hn",
+      "destination": "/?utm_source=hackernews&utm_medium=post&utm_campaign=launch",
+      "permanent": false
     }
   ]
 }
