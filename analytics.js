@@ -6,3 +6,8 @@
     autocapture: false,
     disable_session_recording: true
   });
+
+// Carry the landing's utm tags to the waitlist page in its own URL; nothing is stored.
+if (location.search) {
+  for (const link of document.querySelectorAll('a[href="/waitlist"]')) link.href = "/waitlist" + location.search;
+}
