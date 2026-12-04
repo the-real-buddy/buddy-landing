@@ -7,6 +7,10 @@
       "destination": "https://app.trybuddynow.com/waitlist"
     },
     {
+      "source": "/api/config",
+      "destination": "https://app.trybuddynow.com/auth/config"
+    },
+    {
       "source": "/(about|waitlist|products/realtime|products/pages|products/network)",
       "destination": "/site"
     }
