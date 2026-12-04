@@ -13,3 +13,29 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest && event.target.closest('a[href^="/waitlist"]');
   if (link && location.search) link.href = "/waitlist" + location.search;
 }, true);
+
+// One switch: buddy-core's `orgs.waitlist`, read through /api/config. Off, every
+// waitlist entry button reads "get started" and opens the app; on, or if the answer
+// fails or is late, they stay as shipped ("request access" -> /waitlist). A
+// MutationObserver covers the buttons the page renders after load.
+(() => {
+  const APP = "https://app.trybuddynow.com/app/";
+  const hero = (link) => /^\/(index)?$/.test(location.pathname) && link.parentElement && link.parentElement.matches("section") && link.parentElement.querySelector(":scope > h1");
+  const settle = () => {
+    for (const link of document.querySelectorAll('a[href^="/waitlist"], a[data-entry]')) {
+      const label = hero(link) ? '<span style="font-size: 9px">▶</span>get started' : "get started";
+      if (link.href === APP + location.search && link.innerHTML === label) continue;
+      link.dataset.entry = "app";
+      link.href = APP + location.search;
+      link.innerHTML = label;
+    }
+  };
+  fetch("/api/config", { signal: AbortSignal.timeout(3000) })
+    .then((answer) => (answer.ok ? answer.json() : null))
+    .then((config) => {
+      if (!config || config.waitlist !== false) return;
+      settle();
+      new MutationObserver(settle).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    })
+    .catch(() => {});
+})();
