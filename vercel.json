@@ -1,59 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    {
-      "source": "/waitlist",
-      "destination": "/waitlist/index.html"
-    },
-    {
-      "source": "/api/waitlist",
-      "destination": "https://app.trybuddynow.com/waitlist"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/waitlist",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'none'"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/waitlist/:path*",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'none'"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    }
-  ],
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/x",
@@ -83,6 +30,11 @@
     {
       "source": "/li",
       "destination": "/?utm_source=linkedin&utm_medium=social&utm_campaign=launch",
+      "permanent": false
+    },
+    {
+      "source": "/hn",
+      "destination": "/?utm_source=hackernews&utm_medium=post&utm_campaign=launch",
       "permanent": false
     }
   ]
