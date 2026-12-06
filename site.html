@@ -1165,7 +1165,7 @@ class Part extends PartBase {
   state = { si: 0, wc: SC[0].word.length, phase: "play", n: 1, tc: 0, pin: false };
 
   componentDidMount() {
-    this._still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this._still = false;
     if (this._still) this.setState({ n: 99 });
     else this._t = setInterval(() => this.tick(), TICK);
     setTimeout(() => this.watch(), 60);
@@ -1216,7 +1216,7 @@ class Part extends PartBase {
       word: sc.word.slice(0, this._still ? 99 : st.wc),
       title: sc.title,
       chips: SC.map((x, k) => ({ name: x.chip, color: k === st.si ? "#f7f6f1" : "oklch(0.36 0.05 150)", bg: k === st.si ? "#1c1b18" : "oklch(0.55 0.075 150 / 0.12)",
-        pick: () => this.setState({ si: k, wc: x.word.length, phase: "play", n: 1, tc: 0, pin: true }) })),
+        pick: () => this.setState({ si: k, wc: x.word.length, phase: "play", n: 1, tc: 0, pin: false }) })),
       ended, after: sent.map((m) => ({ head: m[0] + " to " + m[1] + (m[3] ? " · needs a yes" : ""), headC: m[3] ? "oklch(0.47 0.09 70)" : "#97948a", text: m[2] })),
       sharing, notSharing: !sharing,
       screen: { head: sc.screen.head, by: sc.screen.by, rows: sc.screen.rows.map((r) => ({ k: r[0], v: r[1], bg: r[2] ? "oklch(0.55 0.075 150 / 0.1)" : "transparent" })) },
@@ -1264,7 +1264,7 @@ class Part extends PartBase {
   state = { si: 0, wc: SC[0].word.length, phase: "play", n: 1, tc: 0, pin: false };
 
   componentDidMount() {
-    this._still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this._still = false;
     if (this._still) this.setState({ n: 99 });
     else this._t = setInterval(() => this.tick(), TICK);
     setTimeout(() => this.watch(), 60);
@@ -1311,7 +1311,7 @@ class Part extends PartBase {
       word: sc.word.slice(0, this._still ? 99 : st.wc),
       sc: { page: sc.page, parent: sc.parent, addr: sc.addr },
       chips: SC.map((x, k) => ({ name: "a " + x.word, color: k === st.si ? "#f7f6f1" : "oklch(0.36 0.05 150)", bg: k === st.si ? "#1c1b18" : "oklch(0.55 0.075 150 / 0.12)",
-        pick: () => this.setState({ si: k, wc: x.word.length, phase: "play", n: 1, tc: 0, pin: true }) })),
+        pick: () => this.setState({ si: k, wc: x.word.length, phase: "play", n: 1, tc: 0, pin: false }) })),
       rail: ["chat", "files", "inbox"].map((name, k) => ({ name, c: k === 0 ? "#1c1b18" : "#97948a", rule: k === 0 ? G : "transparent" })),
       msgs: shown.map((m) => {
         const b = m[0] === "b", w = b ? BUDDY : sc.who[m[0]];
@@ -1356,7 +1356,7 @@ const poss = (n) => n + (/s$/.test(n) ? "'" : "'s");
 class Part extends PartBase {
   state = { si: 0, wc: SC[0].word.length, phase: "play", n: 0, tc: 0 };
   componentDidMount() {
-    this._still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this._still = false;
     if (this._still) this.setState({ n: 99 });
     else this._t = setInterval(() => this.tick(), TICK);
   }
